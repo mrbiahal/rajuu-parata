@@ -1,1 +1,95 @@
-
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajuu Parata House</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf6f0;--card:#fff;--tx:#201a15;--ln:#ddd3c6;--ac:#b83b12}
+@media(prefers-color-scheme:dark){:root{--bg:#15120f;--card:#221d18;--tx:#f3eee8;--ln:#40382f}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:1rem;margin-bottom:.75rem;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+input{width:4rem;padding:.6rem;font:inherit}
+button{width:100%;padding:.9rem;margin-top:.6rem;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p id="msg" role="status"></p>
+<div id="menu"></div>
+<div id="orders"></div>
+</main>
+<script>
+// ===== YAHAN BADLEIN =====
+const NAME='Rajuu Parata House';
+const DB=''; // Firebase Realtime Database URL; khali = demo mode (sirf isi browser mein)
+const MENU=[
+ ['Aloo Parata',40],['Gobi Parata',50],['Paneer Parata',70],['Egg Parata',60],
+ ['Veg Roll',50],['Egg Roll',60],['Chicken Roll',90],['Paneer Roll',80],
+ ['Veg Biryani',100],['Egg Biryani',120],['Chicken Biryani',160]
+];
+// =========================
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
+const kitchen=q.get('view')==='kitchen', table=Math.floor(Number(q.get('table')))||1;
+let mine=[],seen=null,busy=false;
+try{mine=JSON.parse(sessionStorage.getItem('mine'))||[]}catch(e){}
+const local=()=>JSON.parse(localStorage.getItem('orders')||'{}');
+async function read(){
+  if(!DB)return local();
+  const r=await fetch(DB.replace(/\/$/,'')+'/orders.json');
+  if(!r.ok)throw 0;return await r.json()||{};
+}
+async function write(id,data){
+  if(!DB){const all=local();all[id]={...all[id],...data};localStorage.setItem('orders',JSON.stringify(all));return}
+  const r=await fetch(DB.replace(/\/$/,'')+'/orders/'+id+'.json',{method:'PATCH',body:JSON.stringify(data)});
+  if(!r.ok)throw 0;
+}
+function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function card(id,o){
+  const c=el('div','',$('orders'),'box');
+  el('h2','Order #'+o.no+' · Table '+o.table,c);
+  let total=0;
+  (o.items||[]).forEach(x=>{const m=MENU[x.i];if(!m)return;total+=m[1]*x.q;el('div',x.q+' × '+m[0],c)});
+  el('p','Total ₹'+total+' · '+o.status,c);
+  const next={Naya:'Ban raha hai','Ban raha hai':'Served'}[o.status];
+  if(kitchen&&next){const b=el('button',next+' mark karein',c);b.onclick=async()=>{b.disabled=true;try{await write(id,{status:next});refresh()}catch(e){b.disabled=false;$('msg').textContent='Update nahi hua.'}}}
+}
+async function refresh(){
+  try{
+    const all=await read();
+    let list=Object.entries(all).filter(([id,o])=>o&&(kitchen?o.status!=='Served':mine.includes(id)));
+    list.sort((a,b)=>a[1].at-b[1].at);
+    if(kitchen){
+      if(seen&&list.some(([id])=>!seen.has(id))){$('msg').textContent='🔔 Naya order aaya!';navigator.vibrate&&navigator.vibrate(300)}
+      seen=new Set(list.map(x=>x[0]));
+    }
+    $('orders').textContent='';
+    list.forEach(([id,o])=>card(id,o));
+    if(kitchen&&!list.length)el('p','Abhi koi order nahi.',$('orders'));
+  }catch(e){$('msg').textContent='Connection nahi ho raha.'}
+}
+$('title').textContent=NAME+(kitchen?' · Kitchen':' · Table '+table);
+if(!kitchen){
+  MENU.forEach(([n,p],i)=>{const r=el('label','',$('menu'),'box row');el('span',n+' · ₹'+p,r);const x=el('input','',r);x.type='number';x.min=0;x.max=20;x.value=0;x.dataset.i=i});
+  const b=el('button','Order karein',$('menu'));
+  b.onclick=async()=>{
+    const items=[...document.querySelectorAll('[data-i]')].map(x=>({i:+x.dataset.i,q:Math.min(20,Math.floor(+x.value))})).filter(x=>x.q>0);
+    if(!items.length){$('msg').textContent='Pehle quantity chunein.';return}
+    if(busy)return;busy=true;b.disabled=true;
+    const id=Date.now()+'-'+Math.random().toString(36).slice(2,8), no=1000+Math.floor(Math.random()*9000);
+    try{
+      await write(id,{no,table,items,status:'Naya',at:Date.now()});
+      mine.push(id);try{sessionStorage.setItem('mine',JSON.stringify(mine))}catch(e){}
+      document.querySelectorAll('[data-i]').forEach(x=>x.value=0);
+      $('msg').textContent='Order #'+no+' bhej diya! Payment counter par karein.';scrollTo(0,0);refresh();
+    }catch(e){$('msg').textContent='Order nahi gaya. Dobara try karein.'}
+    busy=false;b.disabled=false;
+  };
+}
+refresh();setInterval(refresh,4000);
+</script>
+</body>
+</html>
