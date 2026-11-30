@@ -51,6 +51,7 @@
 <dialog id="cartDialog" class="modal"><h2>Your Cart</h2><p class="muted">Review your items before placing the order.</p><div id="cartLines"></div><div class="line"><b>Total</b><b id="cartTotal" class="price">₹0</b></div><p id="cartError" class="err"></p><div class="modal-actions"><button id="continueShopping" class="secondary">Add more</button><button id="placeOrder" class="primary">Place order</button></div></dialog>
 <dialog id="orderDialog" class="modal"><h2>Order details</h2><div id="orderDetailLines"></div><p id="orderDialogError" class="err"></p><div class="modal-actions"><button id="closeOrderDialog" class="secondary">Close</button><button id="saveEdit" class="primary hidden">Save changes</button></div></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
 <script>
 'use strict';
@@ -197,7 +198,7 @@ function renderCartLines(){
   $('cartTotal').textContent=money(cartTotal());
   $('placeOrder').textContent=editingOrder?'Save order changes':'Place order';
 }
-function showLogin(){ $('loginScreen').classList.remove('hidden');$('customerName').value=currentUser?.name||'';$('customerPhone').value=currentUser?.phone||''; }
+function showLogin(){ $('loginScreen').classList.remove('hidden');$('loginForm').classList.add('form-ready');$('customerName').value=currentUser?.name||'';$('customerPhone').value=currentUser?.phone||''; }
 function hideLogin(){ $('loginScreen').classList.add('hidden'); }
 function firebaseReady(){if(!FIREBASE_CONFIG.apiKey||!window.firebase)throw new Error('Firebase configuration or SDK is missing.');if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();databaseEnabled=true;}
 async function continueGuest(){
@@ -209,6 +210,7 @@ async function continueGuest(){
  catch(e){$('loginError').textContent='Could not start guest session. Enable Anonymous sign-in in Firebase or check connection.';console.error(e);}
  finally{$('sendOtp').disabled=false;$('sendOtp').textContent='Explore Menu →';}
 }
+function dbUrl(path){ return STORE.databaseURL.replace(/\/$/, '') + path; }
 async function dbGet(path){
   const r=await fetch(dbUrl(path+'.json'),{cache:'no-store'});
   if(!r.ok)throw new Error('Database read failed ('+r.status+').');return r.json();
@@ -371,8 +373,8 @@ $('search').addEventListener('input',renderMenu);
 $('cartBar').onclick=openCart;
 $('continueShopping').onclick=()=>$('cartDialog').close();
 $('placeOrder').onclick=placeOrEditOrder;
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();startPhoneLogin();});
-$('introEnter').onclick=()=>{ $('introScreen').classList.add('hidden'); showLogin(); }; 
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();continueGuest();});
+$('introEnter').onclick=()=>{ $('introScreen').classList.add('hidden'); showLogin(); requestAnimationFrame(()=>$('loginForm').classList.add('form-ready')); }; 
 $('closeOrderDialog').onclick=()=>$('orderDialog').close();
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 renderChips();renderMenu();updateCartBar();
@@ -380,8 +382,14 @@ if(isKitchen){
   try{firebaseReady();initKitchen();}catch(e){$('summary').textContent=e.message;}
 }else{
   showTab('menu');
-  if(currentUser){hideLogin();$('introScreen').classList.add('hidden');}else{$('introScreen').classList.remove('hidden');showLogin();}
-  firebaseReady();
+  if(currentUser){
+    hideLogin();
+    $('introScreen').classList.add('hidden');
+  }else{
+    $('loginScreen').classList.add('hidden');
+    $('introScreen').classList.remove('hidden');
+  }
+  try{firebaseReady();}catch(e){console.error('Firebase setup:',e);}
 }
 </script>
 </body>
