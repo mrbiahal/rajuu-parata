@@ -7,15 +7,28 @@
 <title>Rajuu Parata House</title>
 <style>
 :root{--bg:#100b13;--panel:#1d1420;--panel2:#291a29;--gold:#ffc65c;--gold2:#f39b35;--red:#d83b5b;--pink:#ff7188;--text:#fff8f0;--muted:#c3b4c0;--line:#ffffff20;--green:#56d69a;--shadow:0 18px 48px #0008}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#54203966,transparent 34%),radial-gradient(ellipse at 100% 40%,#4b1b3866,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1080px;margin:auto;padding-bottom:105px}.hero{position:relative;overflow:hidden;padding:30px 20px 54px;background:linear-gradient(125deg,#641c3b,#b52d50 58%,#53182f);border-radius:0 0 34px 34px;box-shadow:0 22px 60px #0007}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff20;width:240px;height:240px;right:-90px;top:-120px}.hero:after{width:170px;height:170px;right:70px;top:-105px}.hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1000px;margin:auto}.brand{display:flex;align-items:center;gap:15px}.logo{width:68px;height:68px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#fff0b7,#ffb936);color:#79213b;font-weight:1000;font-size:37px;box-shadow:0 7px 0 #9a5a16,0 17px 25px #17051099,inset 0 2px 6px #fff;transform:perspective(400px) rotateY(-13deg) rotateX(8deg);animation:float 4s ease-in-out infinite}.brand h1{margin:0;font-size:clamp(21px,4vw,32px);letter-spacing:-.8px}.brand p{margin:4px 0 0;color:#ffe3d9}.hero-tag{padding:9px 14px;border:1px solid #ffffff45;border-radius:99px;background:#ffffff18;backdrop-filter:blur(10px);font-size:12px;font-weight:800;letter-spacing:.8px}.toolbar{position:sticky;top:0;z-index:5;padding:14px 16px 10px;background:#100b13df;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.toolbar-inner{max-width:1000px;margin:auto;display:flex;gap:12px;align-items:center}.search{flex:1;min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:15px;background:#ffffff0d;color:var(--text);outline:none}.search:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffc65c22}.chips{display:flex;gap:8px;overflow:auto;padding:12px 0 2px;max-width:1000px;margin:auto;scrollbar-width:none}.chip{white-space:nowrap;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:#ffffff0a;color:var(--muted);font-weight:700}.chip.active{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#371a16;border-color:transparent;box-shadow:0 5px 16px #f39b3533}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;padding:22px 18px 8px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:10px 14px}.food-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#2a1b2a,#19121d);box-shadow:0 12px 28px #0004;animation:rise .5s both;transition:transform .25s,border-color .25s}.food-card:active{transform:scale(.975)}.food-img{position:relative;height:145px;background:linear-gradient(135deg,#8c3b42,#e88d45);overflow:hidden}.food-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.food-card:hover .food-img img{transform:scale(1.06)}.food-img .fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:54px}.food-body{padding:12px}.food-title{font-weight:850;font-size:15px;min-height:42px}.food-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.price{font-size:18px;font-weight:900;color:var(--gold)}.vegmark{width:15px;height:15px;border:1.5px solid #4bd18b;display:inline-grid;place-items:center;border-radius:3px;margin-right:6px;vertical-align:-2px}.vegmark:after{content:"";width:6px;height:6px;background:#4bd18b;border-radius:50%}.nonveg{border-color:#ff6565}.nonveg:after{background:#ff6565}.qty{display:flex;align-items:center;gap:8px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff20;padding:3px}.qty button{width:29px;height:29px;border-radius:9px;background:linear-gradient(145deg,#ffcf6a,#ed9633);color:#391b12;font-weight:1000;font-size:18px}.qty b{min-width:14px;text-align:center}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:38px 10px}.notice{margin:12px 16px;padding:12px 14px;border:1px solid #ffffff22;border-radius:14px;background:#ffffff0d;color:var(--muted)}.bottom-nav{position:fixed;z-index:8;bottom:0;left:0;right:0;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;background:#17101ceF;border-top:1px solid var(--line);backdrop-filter:blur(20px)}.bottom-nav button{flex:1;max-width:220px;padding:11px 8px;border-radius:13px;background:transparent;color:var(--muted);font-weight:800}.bottom-nav button.active{background:#ffffff13;color:var(--gold)}.cartbar{position:fixed;z-index:7;bottom:76px;left:14px;right:14px;max-width:650px;margin:auto;padding:14px 17px;border-radius:17px;background:linear-gradient(110deg,#ffd16c,#f49a37);color:#35170f;font-weight:900;box-shadow:0 12px 35px #0008;display:flex;justify-content:space-between;align-items:center}.primary{padding:13px 17px;border-radius:13px;background:linear-gradient(120deg,#ffd16c,#f39b35);color:#35170f;font-weight:900;box-shadow:0 6px 18px #e88e3333}.secondary{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff0c;color:var(--text);font-weight:750}.danger{background:#7d243b;color:#fff}.panel{margin:14px;padding:17px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#2a1c2b,#19121d);box-shadow:var(--shadow)}.panel h2{margin:0 0 12px}.order-card{padding:15px 0;border-top:1px solid var(--line)}.order-card:first-of-type{border-top:0}.order-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.order-top h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:13px}.status{display:inline-block;padding:5px 9px;border-radius:99px;background:#ffffff13;color:var(--gold);font-size:12px;font-weight:850}.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.order-actions button{font-size:13px}.steps{display:flex;gap:5px;margin:12px 0}.steps span{flex:1;border-top:4px solid #ffffff20;padding-top:6px;color:var(--muted);font-size:10px}.steps span.done{border-color:var(--green);color:var(--text)}.field{width:100%;padding:14px 15px;margin:7px 0;border:1px solid #ffffff30;border-radius:13px;background:#130d17;color:#fff;outline:none}.modal{width:min(94vw,520px);max-height:88vh;overflow:auto;border:1px solid #ffffff25;border-radius:25px;padding:20px;background:linear-gradient(145deg,#2d1b2c,#150f19);color:var(--text);box-shadow:0 30px 90px #000b}.modal::backdrop{background:#050208c9;backdrop-filter:blur(7px)}.modal[open]{animation:pop .25s ease-out}.modal h2{margin:0 0 7px}.modal-actions{display:flex;gap:9px;margin-top:13px}.modal-actions>*{flex:1}.line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.err{color:#ff9eaa;font-size:13px;min-height:18px;margin:8px 0}.success{color:var(--green)}.login-screen{position:fixed;z-index:20;inset:0;display:grid;place-items:center;overflow:auto;padding:24px 16px;background:radial-gradient(circle at 20% 10%,#ffbd4433,transparent 25%),radial-gradient(circle at 90% 90%,#d83b5b55,transparent 35%),linear-gradient(145deg,#160b19,#53152e 55%,#190c1b)}.login-card{width:min(100%,410px);text-align:center;padding:26px 21px;border:1px solid #ffffff35;border-radius:30px;background:linear-gradient(145deg,#ffffff20,#ffffff08);backdrop-filter:blur(22px);box-shadow:0 28px 80px #0009;animation:rise .65s both}.login-card .logo{width:88px;height:88px;margin:0 auto 20px;font-size:47px;border-radius:27px}.login-card h2{margin:0;font-size:24px}.login-card p{color:#f3dce4;margin:6px 0 18px}.login-card .field{text-align:left;background:#fff;color:#251421;border:0}.login-card .primary{width:100%;margin-top:9px;padding:15px}.hidden{display:none!important}.kitchen-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px}.kitchen-tools input{padding:9px;border-radius:10px;background:#211724;color:#fff;border:1px solid var(--line)}.toast{position:fixed;z-index:30;top:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 17px;border-radius:14px;background:#fff2dc;color:#3b1b15;font-weight:800;box-shadow:var(--shadow)}.info-row{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}.info-row a{color:var(--gold)}@keyframes float{50%{transform:perspective(400px) rotateY(12deg) rotateX(-5deg) translateY(-7px)}}@keyframes rise{from{opacity:0;transform:translateY(18px) rotateX(5deg)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.97)}}@media(min-width:700px){.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:15px 20px}.food-img{height:180px}.food-body{padding:15px}.toolbar{padding-left:24px;padding-right:24px}.hero{padding:38px 30px 60px}}@media(max-width:380px){.hero-tag{display:none}.menu-grid{gap:9px;padding:9px}.food-img{height:118px}.food-body{padding:9px}.food-title{font-size:14px}.price{font-size:16px}.qty{gap:5px}.qty button{width:26px;height:27px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#54203966,transparent 34%),radial-gradient(ellipse at 100% 40%,#4b1b3866,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1080px;margin:auto;padding-bottom:105px}.hero{position:relative;overflow:hidden;padding:30px 20px 54px;background:linear-gradient(125deg,#641c3b,#b52d50 58%,#53182f);border-radius:0 0 34px 34px;box-shadow:0 22px 60px #0007}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff20;width:240px;height:240px;right:-90px;top:-120px}.hero:after{width:170px;height:170px;right:70px;top:-105px}.hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1000px;margin:auto}.brand{display:flex;align-items:center;gap:15px}.logo{width:68px;height:68px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#fff0b7,#ffb936);color:#79213b;font-weight:1000;font-size:37px;box-shadow:0 7px 0 #9a5a16,0 17px 25px #17051099,inset 0 2px 6px #fff;transform:perspective(400px) rotateY(-13deg) rotateX(8deg);animation:float 4s ease-in-out infinite}.brand h1{margin:0;font-size:clamp(21px,4vw,32px);letter-spacing:-.8px}.brand p{margin:4px 0 0;color:#ffe3d9}.hero-tag{padding:9px 14px;border:1px solid #ffffff45;border-radius:99px;background:#ffffff18;backdrop-filter:blur(10px);font-size:12px;font-weight:800;letter-spacing:.8px}.toolbar{position:sticky;top:0;z-index:5;padding:14px 16px 10px;background:#100b13df;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.toolbar-inner{max-width:1000px;margin:auto;display:flex;gap:12px;align-items:center}.search{flex:1;min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:15px;background:#ffffff0d;color:var(--text);outline:none}.search:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffc65c22}.chips{display:flex;gap:8px;overflow:auto;padding:12px 0 2px;max-width:1000px;margin:auto;scrollbar-width:none}.chip{white-space:nowrap;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:#ffffff0a;color:var(--muted);font-weight:700}.chip.active{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#371a16;border-color:transparent;box-shadow:0 5px 16px #f39b3533}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;padding:22px 18px 8px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:10px 14px}.food-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#2a1b2a,#19121d);box-shadow:0 12px 28px #0004;animation:rise .5s both;transition:transform .25s,border-color .25s}.food-card:active{transform:scale(.975)}.food-img{position:relative;height:145px;background:linear-gradient(135deg,#8c3b42,#e88d45);overflow:hidden}.food-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.food-card:hover .food-img img{transform:scale(1.06)}.food-img .fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:54px}.food-body{padding:12px}.food-title{font-weight:850;font-size:15px;min-height:42px}.food-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.price{font-size:18px;font-weight:900;color:var(--gold)}.vegmark{width:15px;height:15px;border:1.5px solid #4bd18b;display:inline-grid;place-items:center;border-radius:3px;margin-right:6px;vertical-align:-2px}.vegmark:after{content:"";width:6px;height:6px;background:#4bd18b;border-radius:50%}.nonveg{border-color:#ff6565}.nonveg:after{background:#ff6565}.qty{display:flex;align-items:center;gap:8px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff20;padding:3px}.qty button{width:29px;height:29px;border-radius:9px;background:linear-gradient(145deg,#ffcf6a,#ed9633);color:#391b12;font-weight:1000;font-size:18px}.qty b{min-width:14px;text-align:center}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:38px 10px}.notice{margin:12px 16px;padding:12px 14px;border:1px solid #ffffff22;border-radius:14px;background:#ffffff0d;color:var(--muted)}.bottom-nav{position:fixed;z-index:8;bottom:0;left:0;right:0;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;background:#17101ceF;border-top:1px solid var(--line);backdrop-filter:blur(20px)}.bottom-nav button{flex:1;max-width:220px;padding:11px 8px;border-radius:13px;background:transparent;color:var(--muted);font-weight:800}.bottom-nav button.active{background:#ffffff13;color:var(--gold)}.cartbar{position:fixed;z-index:7;bottom:76px;left:14px;right:14px;max-width:650px;margin:auto;padding:14px 17px;border-radius:17px;background:linear-gradient(110deg,#ffd16c,#f49a37);color:#35170f;font-weight:900;box-shadow:0 12px 35px #0008;display:flex;justify-content:space-between;align-items:center}.primary{padding:13px 17px;border-radius:13px;background:linear-gradient(120deg,#ffd16c,#f39b35);color:#35170f;font-weight:900;box-shadow:0 6px 18px #e88e3333}.secondary{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff0c;color:var(--text);font-weight:750}.danger{background:#7d243b;color:#fff}.panel{margin:14px;padding:17px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#2a1c2b,#19121d);box-shadow:var(--shadow)}.panel h2{margin:0 0 12px}.order-card{padding:15px 12px;border-top:1px solid var(--line);border-radius:14px;margin:8px 0}.order-card.today-order{background:#17314a55;border:1px solid #4b9bd455}.order-card.older-order{background:#08080b66;border:1px solid #ffffff18}.order-card:first-of-type{border-top:0}.order-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.order-top h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:13px}.status{display:inline-block;padding:5px 9px;border-radius:99px;background:#ffffff13;color:var(--gold);font-size:12px;font-weight:850}.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.order-actions button{font-size:13px}.steps{display:flex;gap:5px;margin:12px 0}.steps span{flex:1;border-top:4px solid #ffffff20;padding-top:6px;color:var(--muted);font-size:10px}.steps span.done{border-color:var(--green);color:var(--text)}.field{width:100%;padding:14px 15px;margin:7px 0;border:1px solid #ffffff30;border-radius:13px;background:#130d17;color:#fff;outline:none}.modal{width:min(94vw,520px);max-height:88vh;overflow:auto;border:1px solid #ffffff25;border-radius:25px;padding:20px;background:linear-gradient(145deg,#2d1b2c,#150f19);color:var(--text);box-shadow:0 30px 90px #000b}.modal::backdrop{background:#050208c9;backdrop-filter:blur(7px)}.modal[open]{animation:pop .25s ease-out}.modal h2{margin:0 0 7px}.modal-actions{display:flex;gap:9px;margin-top:13px}.modal-actions>*{flex:1}.line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.err{color:#ff9eaa;font-size:13px;min-height:18px;margin:8px 0}.success{color:var(--green)}.login-screen{position:fixed;z-index:20;inset:0;display:grid;place-items:center;overflow:auto;padding:24px 16px;background:radial-gradient(circle at 20% 10%,#ffbd4433,transparent 25%),radial-gradient(circle at 90% 90%,#d83b5b55,transparent 35%),linear-gradient(145deg,#160b19,#53152e 55%,#190c1b)}.login-card{width:min(100%,410px);text-align:center;padding:26px 21px;border:1px solid #ffffff35;border-radius:30px;background:linear-gradient(145deg,#ffffff20,#ffffff08);backdrop-filter:blur(22px);box-shadow:0 28px 80px #0009;animation:rise .65s both}.login-card .logo{width:88px;height:88px;margin:0 auto 20px;font-size:47px;border-radius:27px}.login-card h2{margin:0;font-size:24px}.login-card p{color:#f3dce4;margin:6px 0 18px}.login-card .field{text-align:left;background:#fff;color:#251421;border:0}.login-card .primary{width:100%;margin-top:9px;padding:15px}.hidden{display:none!important}.kitchen-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px}.kitchen-tools input{padding:9px;border-radius:10px;background:#211724;color:#fff;border:1px solid var(--line)}.toast{position:fixed;z-index:30;top:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 17px;border-radius:14px;background:#fff2dc;color:#3b1b15;font-weight:800;box-shadow:var(--shadow)}.info-row{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}.info-row a{color:var(--gold)}@keyframes float{50%{transform:perspective(400px) rotateY(12deg) rotateX(-5deg) translateY(-7px)}}@keyframes rise{from{opacity:0;transform:translateY(18px) rotateX(5deg)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.97)}}@media(min-width:700px){.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:15px 20px}.food-img{height:180px}.food-body{padding:15px}.toolbar{padding-left:24px;padding-right:24px}.hero{padding:38px 30px 60px}}@media(max-width:380px){.hero-tag{display:none}.menu-grid{gap:9px;padding:9px}.food-img{height:118px}.food-body{padding:9px}.food-title{font-size:14px}.price{font-size:16px}.qty{gap:5px}.qty button{width:26px;height:27px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.intro-card{overflow:hidden;position:relative}.intro-card .logo{animation:float 2.8s ease-in-out infinite,glow 2s ease-in-out infinite alternate}.spark{color:#ffd875;letter-spacing:14px;margin:5px 0 12px;animation:spark 2s ease-in-out infinite}.ribbon{margin:18px -24px;padding:11px 4px;white-space:nowrap;overflow:hidden;background:linear-gradient(90deg,#e59d36,#ffdc8c,#e59d36);color:#4a2020;font-weight:900;animation:marquee 12s linear infinite}.intro-card .primary{width:100%;margin-top:14px;padding:16px}@keyframes glow{to{box-shadow:0 7px 0 #9a5a16,0 0 36px #ffca6a66,inset 0 2px 6px #fff}}@keyframes spark{50%{opacity:.45;transform:scale(.92)}}@keyframes marquee{to{transform:translateX(-4%)}}
+.ticker{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#ffc65c,#ffdf94,#f39b35);color:#391a16;font-weight:950;letter-spacing:1px;padding:11px 0;border-bottom:1px solid #fff5}.ticker-track{display:inline-flex;gap:30px;animation:marquee 23s linear infinite}.ticker-track span{padding:0 10px}.welcome-orb{position:relative;width:115px;height:115px;margin:0 auto 22px;display:grid;place-items:center}.welcome-orb .logo{width:88px;height:88px;margin:0;z-index:2}.orb-ring{position:absolute;inset:0;border:1px solid #ffcf6a88;border-radius:50%;animation:orbit 5s linear infinite}.ring2{inset:10px;border-color:#ff718855;animation-direction:reverse}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:#ffcf6a;margin:0 0 8px}.login-card h2{line-height:1.2}.login-card #phoneStep{opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease}.login-card.form-ready #phoneStep{opacity:1;transform:none}.login-card .primary{display:flex;justify-content:center;gap:12px;align-items:center}.ticker-wrap{position:relative;z-index:2}@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes orbit{to{transform:rotate(360deg)}}.food-card{border-color:#ffffff24}.food-img{background:linear-gradient(135deg,#6f293f,#d89543)}.food-body{background:linear-gradient(145deg,#291b29,#19121d)}
+
+.wait-game{margin-top:14px;padding:14px;border:1px solid #ffc65c55;border-radius:18px;background:linear-gradient(135deg,#442033,#241827);overflow:hidden}
+.wait-game-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wait-game h4{margin:0;color:var(--gold);font-size:15px}
+.wait-game p{margin:4px 0 10px;color:var(--muted);font-size:12px}
+.game-arena{position:relative;height:150px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#ffffff16,transparent 55%),#130d18;border:1px dashed #ffc65c66;overflow:hidden;margin-top:10px;touch-action:manipulation}
+.game-target{position:absolute;width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#ffe39a,#f5a333);box-shadow:0 5px 0 #a85a20,0 8px 18px #0008;font-size:28px;display:grid;place-items:center;transition:left .12s,top .12s;user-select:none}
+.game-score{font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.game-result{font-size:13px;color:var(--green);font-weight:800;margin-top:8px;min-height:18px}
+
 </style>
 </head>
 <body>
 <div id="app" class="wrap">
   <header class="hero"><div class="hero-inner"><div class="brand"><div class="logo">R</div><div><h1>Rajuu Parata House</h1><p id="heroSub">Fresh, hot & made with love</p></div></div><span class="hero-tag">✦ FRESH • TASTY • HOT ✦</span></div></header>
   <section id="menuView">
-    <div class="toolbar"><div class="toolbar-inner"><input id="search" class="search" type="search" placeholder="Search parata, roll, biryani..." aria-label="Search menu"></div><div id="chips" class="chips"></div></div>
+    <div class="ticker"><div class="ticker-track"><span>✦ FRESHLY MADE</span><span>✦ CRISPY PARATAS</span><span>✦ ROLLS & BIRYANI</span><span>✦ ORDER YOUR FAVOURITES</span><span>✦ FRESHLY MADE</span><span>✦ CRISPY PARATAS</span><span>✦ ROLLS & BIRYANI</span><span>✦ ORDER YOUR FAVOURITES</span></div></div>
+<div class="toolbar"><div class="toolbar-inner"><input id="search" class="search" type="search" placeholder="Search parata, roll, biryani..." aria-label="Search menu"></div><div id="chips" class="chips"></div></div>
     <div class="section-head"><div><h2>Our Menu</h2><p>Choose your favourites</p></div><span class="status">MADE FRESH</span></div>
     <div id="menu" class="menu-grid"></div>
   </section>
@@ -26,19 +39,20 @@
 <nav id="nav" class="bottom-nav"><button class="active" data-tab="menu">🍽️ Menu</button><button data-tab="orders">🧾 Orders</button><button data-tab="info">ℹ️ Info</button></nav>
 <button id="cartBar" class="cartbar hidden"><span id="cartLabel">0 items</span><span>View cart →</span></button>
 <div id="toast" class="toast hidden" role="status"></div>
-<div id="loginScreen" class="login-screen hidden">
+<div id="introScreen" class="login-screen"><div class="login-card intro-card"><div class="logo">R</div><div class="spark">✦ ✦ ✦</div><h2>Welcome to Rajuu Parata House</h2><p>Flavours that feel like home.</p><div class="ribbon">✦ Freshly made · Warmly served · Always delicious ✦</div><button id="introEnter" class="primary">Explore the menu&nbsp; →</button></div></div>
+<div id="loginScreen" class="login-screen">
   <form id="loginForm" class="login-card">
-    <div class="logo">R</div><h2>Welcome to Rajuu</h2><p>Sign in with your mobile number to place an order.</p>
-    <div id="phoneStep"><input id="customerName" class="field" maxlength="40" placeholder="Your name" autocomplete="name" required><input id="customerPhone" class="field" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required><div id="recaptcha-container"></div><button id="sendOtp" class="primary" type="submit">Send OTP</button></div>
-    <div id="otpStep" class="hidden"><input id="otpCode" class="field" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit OTP" required><button id="verifyOtp" class="primary" type="button">Verify & Login</button><button id="changeNumber" class="secondary" type="button" style="width:100%;margin-top:10px">Change number / resend OTP</button></div>
-    <p id="loginError" class="err" role="alert"></p>
-    <small style="color:#e7cbd8">By continuing, you agree to place orders using this number.</small>
+    <div class="welcome-orb"><div class="logo">R</div><span class="orb-ring"></span><span class="orb-ring ring2"></span></div>
+    <div class="eyebrow">✦ MADE FRESH • SERVED HOT ✦</div><h2>Welcome to Rajuu Parata House</h2><p>Craving something delicious? Let's get your table ready.</p>
+    <div id="phoneStep"><input id="customerName" class="field" maxlength="40" placeholder="Your name" autocomplete="name" required><input id="customerPhone" class="field" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="Mobile number (10 digits)" required><button id="sendOtp" class="primary" type="submit">Explore Menu <span>→</span></button></div>
+    <p id="loginError" class="err" role="alert"></p><small style="color:#e7cbd8">Your details are saved on this device for a smoother ordering experience.</small>
   </form>
 </div>
 <dialog id="cartDialog" class="modal"><h2>Your Cart</h2><p class="muted">Review your items before placing the order.</p><div id="cartLines"></div><div class="line"><b>Total</b><b id="cartTotal" class="price">₹0</b></div><p id="cartError" class="err"></p><div class="modal-actions"><button id="continueShopping" class="secondary">Add more</button><button id="placeOrder" class="primary">Place order</button></div></dialog>
 <dialog id="orderDialog" class="modal"><h2>Order details</h2><div id="orderDetailLines"></div><p id="orderDialogError" class="err"></p><div class="modal-actions"><button id="closeOrderDialog" class="secondary">Close</button><button id="saveEdit" class="primary hidden">Save changes</button></div></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
 <script>
 'use strict';
 // ===== STORE SETTINGS: update these details before launch =====
@@ -81,9 +95,10 @@ const isKitchen = params.get('view') === 'kitchen';
 const tableNo = Math.max(1, Number(params.get('table')) || 1);
 const EDIT_WINDOW = 60000;
 let cart = {}, category = 'All', currentTab = 'menu', currentUser = null;
-let confirmation = null, recaptcha = null, auth = null, databaseEnabled = false;
+let auth = null, databaseEnabled = false;
 let editingOrder = null, kitchenHistory = false, knownOrders = new Map(), audioContext = null;
 let myOrderIds = [];
+const KITCHEN_UID = 'jmHYEn5GjIZajJFaXKGAoLSYs3T2'; // Replace with the exact UID from Firebase Authentication.
 try { currentUser = JSON.parse(localStorage.getItem('rph-user') || 'null'); } catch {}
 try { myOrderIds = JSON.parse(localStorage.getItem('rph-orders') || '[]'); } catch {}
 
@@ -164,7 +179,7 @@ function renderInfo(){
     a.textContent=value;if(a.tagName==='A')a.target='_blank';row.appendChild(a);
   });
   if(!count)safeText('p','Store address, hours and contact details will be added soon.',host,'muted');
-  if(currentUser){const b=safeText('button','Log out',host,'secondary');b.style.marginTop='15px';b.onclick=async()=>{try{if(auth)await auth.signOut();}catch{}localStorage.removeItem('rph-user');localStorage.removeItem('rph-orders');location.reload();};}
+  if(currentUser){const b=safeText('button','Change customer details',host,'secondary');b.style.marginTop='15px';b.onclick=async()=>{try{if(auth)await auth.signOut();}catch{}localStorage.removeItem('rph-user');localStorage.removeItem('rph-orders');location.reload();};}
 }
 function openCart(){
   if(!selectedItems().length){toast('Please add at least one item.');return;}
@@ -184,88 +199,43 @@ function renderCartLines(){
   $('cartTotal').textContent=money(cartTotal());
   $('placeOrder').textContent=editingOrder?'Save order changes':'Place order';
 }
-function showLogin(){
-  $('loginScreen').classList.remove('hidden');
-  $('customerName').value=currentUser?.name||'';
-  $('customerPhone').value=currentUser?.phone||'';
-}
+function showLogin(){ $('loginScreen').classList.remove('hidden');$('customerName').value=currentUser?.name||'';$('customerPhone').value=currentUser?.phone||''; }
 function hideLogin(){ $('loginScreen').classList.add('hidden'); }
-function firebaseReady(){
-  if(!FIREBASE_CONFIG.apiKey || !window.firebase)throw new Error('Firebase configuration or SDK is missing.');
-  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
-  auth=firebase.auth();databaseEnabled=true;
+function firebaseReady(){if(!FIREBASE_CONFIG.apiKey||!window.firebase||!firebase.auth)throw new Error('Firebase app/auth SDK is missing.');if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();databaseEnabled=true;}
+function dbUrl(path){return STORE.databaseURL.replace(/\/$/,'')+'/'+path.replace(/^\//,'');}
+async function authUrl(path){if(!auth?.currentUser)throw new Error('Please reopen the menu and sign in first.');const token=await auth.currentUser.getIdToken();return dbUrl(path)+(path.includes('?')?'&':'?')+'auth='+encodeURIComponent(token);}
+function userOrdersPath(){return '/orders/'+encodeURIComponent(currentUser?.uid||auth?.currentUser?.uid||'');}
+async function writeOrder(id,order){const uid=auth.currentUser.uid;await dbPatch('/orders/'+uid+'/'+id,order);}
+async function continueGuest(){
+ const name=$('customerName').value.trim(),phone=$('customerPhone').value.trim();
+ if(!name){$('loginError').textContent='Please enter your name.';return;}
+ if(!/^[0-9]{10}$/.test(phone)){$('loginError').textContent='Enter a valid 10-digit mobile number.';return;}
+ $('sendOtp').disabled=true;$('sendOtp').textContent='Opening menu...';$('loginError').textContent='';
+ try{firebaseReady();if(!auth.currentUser){const result=await auth.signInAnonymously();}const profile={name,phone,uid:auth.currentUser.uid,guest:true};localStorage.setItem('rph-user',JSON.stringify(profile));currentUser=profile;hideLogin();toast('Welcome, '+name+'!');updateCartBar();}
+ catch(e){$('loginError').textContent='Could not start guest session. Enable Anonymous sign-in in Firebase or check connection.';console.error(e);}
+ finally{$('sendOtp').disabled=false;$('sendOtp').textContent='Explore Menu →';}
 }
-async function startPhoneLogin(){
-  const name=$('customerName').value.trim(),phone=$('customerPhone').value.trim();
-  if(!name){$('loginError').textContent='Please enter your name.';return;}
-  if(!/^[0-9]{10}$/.test(phone)){$('loginError').textContent='Enter a valid 10-digit mobile number.';return;}
-  $('sendOtp').disabled=true;$('sendOtp').textContent='Sending OTP...';$('loginError').textContent='';
-  try{
-    firebaseReady();
-    if(!recaptcha){
-      recaptcha=new firebase.auth.RecaptchaVerifier('sendOtp',{size:'invisible',callback:()=>{}});
-      await recaptcha.render();
-    }
-    confirmation=await auth.signInWithPhoneNumber('+91'+phone,recaptcha);
-    $('phoneStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
-    $('otpCode').focus();$('loginError').textContent='OTP sent. Check your SMS.';
-    $('loginError').classList.add('success');
-  }catch(error){
-    $('loginError').classList.remove('success');
-    const messages={
-      'auth/operation-not-allowed':'Enable Phone sign-in in Firebase Authentication.',
-      'auth/billing-not-enabled':'Firebase SMS billing is not enabled. Check your Firebase plan.',
-      'auth/unauthorized-domain':'Add this website hostname in Firebase Authorized domains.',
-      'auth/invalid-phone-number':'The mobile number is invalid.',
-      'auth/too-many-requests':'Too many attempts. Please wait and try again.',
-      'auth/captcha-check-failed':'Invisible verification failed. Please retry.',
-      'auth/invalid-app-credential':'Firebase could not verify this app. Check domain and reCAPTCHA settings.'
-    };
-    $('loginError').textContent=(messages[error.code]||'Could not send OTP. '+(error.code||error.message||'Try again.'));
-    if(recaptcha){try{recaptcha.clear();}catch{}recaptcha=null;}
-  }finally{$('sendOtp').disabled=false;$('sendOtp').textContent='Send OTP';}
-}
-async function verifyPhoneOtp(){
-  const code=$('otpCode').value.trim();
-  if(!/^[0-9]{6}$/.test(code)){$('loginError').textContent='Enter the 6-digit OTP.';return;}
-  $('verifyOtp').disabled=true;$('verifyOtp').textContent='Verifying...';$('loginError').textContent='';
-  try{
-    const result=await confirmation.confirm(code);
-    const profile={name:$('customerName').value.trim(),phone:$('customerPhone').value.trim(),uid:result.user.uid,verified:true};
-    localStorage.setItem('rph-user',JSON.stringify(profile));currentUser=profile;
-    hideLogin();toast('Welcome, '+profile.name+'!');updateCartBar();
-    if(selectedItems().length)openCart();
-  }catch(error){
-    $('loginError').textContent=error.code==='auth/invalid-verification-code'?'Incorrect OTP. Please check and try again.':'OTP verification failed: '+(error.code||error.message);
-  }finally{$('verifyOtp').disabled=false;$('verifyOtp').textContent='Verify & Login';}
-}
-function resetOtpForm(){
-  confirmation=null;$('phoneStep').classList.remove('hidden');$('otpStep').classList.add('hidden');
-  $('otpCode').value='';$('loginError').textContent='';$('loginError').classList.remove('success');
-  if(recaptcha){try{recaptcha.clear();}catch{}recaptcha=null;}
-}
-function dbUrl(path){return STORE.databaseURL.replace(/\/$/,'')+path;}
 async function dbGet(path){
-  const token=auth?.currentUser?await auth.currentUser.getIdToken():null;
-  const r=await fetch(dbUrl(path+'.json')+(token?'?auth='+encodeURIComponent(token):''),{cache:'no-store'});
-  if(!r.ok)throw new Error('Database read failed ('+r.status+').');return r.json();
+  const url=await authUrl(path+'.json');
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok)throw new Error('Database read failed ('+r.status+'). Check Database Rules and Kitchen UID.');return r.json();
 }
 async function dbPatch(path,data){
-  const token=auth?.currentUser?await auth.currentUser.getIdToken():null;
-  const r=await fetch(dbUrl(path+'.json')+(token?'?auth='+encodeURIComponent(token):''),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-  if(!r.ok)throw new Error('Database write failed ('+r.status+').');return r.json();
+  const url=await authUrl(path+'.json');
+  const r=await fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error('Database write failed ('+r.status+'). Check Database Rules and Kitchen UID.');return r.json();
 }
 async function nextOrderNumber(){
-  const date=localDate(Date.now()),path='/counters/'+date;
-  for(let attempt=0;attempt<12;attempt++){
-    const token=auth?.currentUser?await auth.currentUser.getIdToken():null;
-    const response=await fetch(dbUrl(path+'.json')+(token?'?auth='+encodeURIComponent(token):''),{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
-    if(!response.ok)throw new Error('Could not read order counter.');
+  const date=localDate(Date.now()),table=String(tableNo).padStart(2,'0'),path='/counters/'+date+'/'+table;
+  for(let attempt=0;attempt<15;attempt++){
+    const url=await authUrl(path+'.json');
+    const response=await fetch(url,{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
+    if(!response.ok)throw new Error('Could not read order counter ('+response.status+').');
     const current=await response.json(),etag=response.headers.get('ETag');
     const next=(Number(current)||0)+1;
-    const put=await fetch(dbUrl(path+'.json')+(token?'?auth='+encodeURIComponent(token):''),{method:'PUT',headers:{'Content-Type':'application/json','if-match':etag},body:JSON.stringify(next)});
-    if(put.ok)return STORE.shopCode+String(next).padStart(2,'0');
-    if(put.status!==412)throw new Error('Could not create order number.');
+    const put=await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':etag},body:JSON.stringify(next)});
+    if(put.ok)return table+String(next).padStart(2,'0');
+    if(put.status!==412)throw new Error('Could not create order number ('+put.status+').');
   }
   throw new Error('Please try placing the order again.');
 }
@@ -276,16 +246,16 @@ async function placeOrEditOrder(){
   $('placeOrder').disabled=true;$('cartError').textContent='';
   try{
     if(editingOrder){
-      const all=await dbGet('/orders'),old=all?.[editingOrder.id];
+      const old=await dbGet(userOrdersPath()+'/'+editingOrder.id);
       if(!old||old.status!=='New'||old.paid||Date.now()-old.at>EDIT_WINDOW)throw new Error('This order can no longer be edited.');
-      const edits=[...(old.edits||[]),{at:Date.now(),before:old.items||[],after:items}];
-      await dbPatch('/orders/'+editingOrder.id,{items,edits});
+      const edits=[...(old.edits||[]),{at:Date.now(),before:old.items||[],after:items,beforeTotal:orderAmount(old),afterTotal:cartTotal(),by:currentUser.uid}];
+      await dbPatch(userOrdersPath()+'/'+editingOrder.id,{items,edits,total:cartTotal()});
       editingOrder=null;cart={};$('cartDialog').close();toast('Order updated successfully.');showTab('orders');
     }else{
       const no=await nextOrderNumber();
       const id=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
-      const order={no,table:tableNo,items,name:currentUser.name,phone:currentUser.phone,uid:currentUser.uid,status:'New',paid:false,at:Date.now()};
-      await dbPatch('/orders/'+id,order);
+      const order={id,no,table:tableNo,items,total:cartTotal(),name:currentUser.name,phone:currentUser.phone,uid:auth.currentUser.uid,status:'New',paid:false,at:Date.now(),date:localDate(Date.now()),edits:[]};
+      await writeOrder(id,order);
       myOrderIds.push(id);localStorage.setItem('rph-orders',JSON.stringify([...new Set(myOrderIds)]));
       cart={};$('cartDialog').close();toast('Order #'+no+' sent to kitchen!');updateCartBar();showTab('orders');
     }
@@ -293,24 +263,62 @@ async function placeOrEditOrder(){
   finally{$('placeOrder').disabled=false;}
 }
 function orderAmount(o){return (o.items||[]).reduce((sum,x)=>sum+(MENU[x.i]?MENU[x.i].price*x.q:0),0);}
-function makeOrderCard(id,o,host,kitchen=false){
-  const card=safeText('article','',host,'order-card');
+function makeOrderCard(id,o,host,kitchen=false,ownerUid=''){
+  const orderPath='/orders/'+(ownerUid||o.uid)+'/'+id;
+  const card=safeText('article','',host,'order-card');card.classList.add(localDate(o.at)===localDate(Date.now())?'today-order':'older-order');
   const top=safeText('div','',card,'order-top'),heading=safeText('div','',top);
   safeText('h3','Order #'+(o.no||'—')+' · Table '+(o.table||1),heading);
-  safeText('div',localTime(o.at)+' · '+(o.name||'Customer'),heading,'muted');
+  safeText('div',new Date(o.at).toLocaleDateString('en-IN')+' · '+localTime(o.at)+' · '+(o.name||'Customer'),heading,'muted');
+  if(kitchen)safeText('div','Phone: '+(o.phone||'Not provided'),heading,'muted');
   safeText('span',o.status||'New',top,'status');
   (o.items||[]).forEach(x=>{if(!MENU[x.i])return;const row=safeText('div','',card,'line');safeText('span',x.q+' × '+MENU[x.i].name,row);safeText('b',money(x.q*MENU[x.i].price),row);});
   const total=safeText('div','',card,'line');safeText('b','Total',total);safeText('b',money(orderAmount(o)),total);
-  if(o.edits?.length){const details=document.createElement('details');const summary=safeText('summary','Order edit history ('+o.edits.length+')',details);summary.style.color='var(--gold)';o.edits.forEach(edit=>safeText('p',localTime(edit.at)+' · Order updated',details,'muted'));card.appendChild(details);}
+  if(o.edits?.length){const details=document.createElement('details');const summary=safeText('summary','Order edit history ('+o.edits.length+')',details);summary.style.color='var(--gold)';o.edits.forEach(edit=>{safeText('p',new Date(edit.at).toLocaleString('en-IN')+' · '+money(edit.beforeTotal)+' → '+money(edit.afterTotal),details,'muted');const before=(edit.before||[]).map(x=>(x.q+' × '+(MENU[x.i]?.name||'Item'))).join(', ')||'Empty';const after=(edit.after||[]).map(x=>(x.q+' × '+(MENU[x.i]?.name||'Item'))).join(', ')||'Empty';safeText('div','Before: '+before,details,'muted');safeText('div','After: '+after,details,'muted');});card.appendChild(details);}
   if(kitchen){
     safeText('div',(o.paid?'Payment marked received':'Payment not marked received'),card,'muted');
     const actions=safeText('div','',card,'order-actions');
     const next={New:'Preparing','Preparing':'Ready','Ready':'Served'}[o.status];
-    if(next){const b=safeText('button','Mark '+next,actions,'primary');b.onclick=async()=>{b.disabled=true;try{await dbPatch('/orders/'+id,{status:next});await refreshKitchen();}catch(e){toast(e.message);}finally{b.disabled=false;}};}
-    if(!o.paid){const p=safeText('button','Mark payment received',actions,'secondary');p.onclick=async()=>{p.disabled=true;try{await dbPatch('/orders/'+id,{paid:true});await refreshKitchen();}catch(e){toast(e.message);}finally{p.disabled=false;}};}
+    if(next){const b=safeText('button','Mark '+next,actions,'primary');b.onclick=async()=>{b.disabled=true;try{await dbPatch(orderPath,{status:next,statusAt:Date.now()});await refreshKitchen();}catch(e){toast(e.message);}finally{b.disabled=false;}};}
+    if(!o.paid){const p=safeText('button','Mark payment received',actions,'secondary');p.onclick=async()=>{p.disabled=true;try{await dbPatch(orderPath,{paid:true,paidAt:Date.now()});await refreshKitchen();}catch(e){toast(e.message);}finally{p.disabled=false;}};}
   }else{
     const steps=safeText('div','',card,'steps');['New','Preparing','Ready','Served'].forEach((s,i)=>safeText('span',s,steps,['New','Preparing','Ready','Served'].indexOf(o.status)>=i?'done':''));
     safeText('div',o.paid?'✓ Payment received':'Payment at counter',card,o.paid?'success':'muted');
+    if(['New','Preparing'].includes(o.status)){
+      const game=safeText('section','',card,'wait-game');
+      const gameHead=safeText('div','',game,'wait-game-head');
+      safeText('h4','🎮 Play While You Wait',gameHead);
+      const scoreLabel=safeText('span','Best: 0',gameHead,'game-score');
+      safeText('p','Tap the golden paratha as many times as you can in 15 seconds. Play again while your food is being prepared!',game);
+      const start=safeText('button','▶ Start game',game,'primary');
+      const arena=safeText('div','',game,'game-arena');arena.classList.add('hidden');
+      const target=safeText('button','🫓',arena,'game-target');target.type='button';target.setAttribute('aria-label','Tap the paratha');
+      const result=safeText('div','',game,'game-result');
+      let score=0,best=0,remaining=15,gameTimer=null,playing=false;
+      const moveTarget=()=>{
+        const maxX=Math.max(0,arena.clientWidth-58),maxY=Math.max(0,arena.clientHeight-58);
+        target.style.left=Math.round(Math.random()*maxX)+'px';
+        target.style.top=Math.round(Math.random()*maxY)+'px';
+        target.textContent=['🫓','🥔','🥙','🍛'][Math.floor(Math.random()*4)];
+      };
+      start.onclick=()=>{
+        if(playing)return;
+        score=0;remaining=15;playing=true;result.textContent='Go!';start.disabled=true;start.textContent='⏱ 15s';
+        arena.classList.remove('hidden');scoreLabel.textContent='Score: 0';moveTarget();
+        gameTimer=setInterval(()=>{
+          remaining--;start.textContent='⏱ '+remaining+'s';
+          if(remaining<=0){
+            clearInterval(gameTimer);playing=false;start.disabled=false;start.textContent='↻ Play again';
+            best=Math.max(best,score);scoreLabel.textContent='Best: '+best;
+            result.textContent='Nice! You scored '+score+' points. Your food status is still shown above.';
+          }
+        },1000);
+      };
+      target.onclick=()=>{
+        if(!playing)return;
+        score++;scoreLabel.textContent='Score: '+score;moveTarget();
+      };
+      card._stopWaitGame=()=>{clearInterval(gameTimer);playing=false;};
+    }
     const actions=safeText('div','',card,'order-actions');
     const bill=safeText('button','Download bill',actions,'secondary');bill.onclick=()=>downloadBill(o);
     if(o.status==='New'&&!o.paid&&Date.now()-o.at<EDIT_WINDOW){
@@ -325,14 +333,13 @@ function downloadBill(o){
   const blob=new Blob([text],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bill-'+o.no+'.txt';a.click();URL.revokeObjectURL(a.href);
 }
 async function refreshOrders(){
-  const host=$('orders');host.replaceChildren();
-  if(!myOrderIds.length){safeText('p','You have not placed an order yet.',host,'muted');return;}
+  const host=$('orders');host.querySelectorAll('.order-card').forEach(card=>card._stopWaitGame?.());host.replaceChildren();
+  if(!currentUser){safeText('p','Please enter your name and mobile number first.',host,'muted');return;}
   try{
-    const all=await dbGet('/orders')||{};
-    const found=myOrderIds.map(id=>[id,all[id]]).filter(([,o])=>o);
-    found.sort((a,b)=>b[1].at-a[1].at);
-    if(!found.length)safeText('p','No orders found on this account.',host,'muted');
-    found.forEach(([id,o])=>makeOrderCard(id,o,host,false));
+    const mine=await dbGet(userOrdersPath())||{};const found=Object.entries(mine);
+    found.sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+    if(!found.length)safeText('p','You have not placed an order yet.',host,'muted');
+    found.forEach(([id,o])=>makeOrderCard(id,o,host,false,currentUser.uid));
   }catch(e){safeText('p','Could not load orders. '+e.message,host,'muted');}
 }
 function enableSound(){
@@ -345,17 +352,17 @@ function beep(){
 }
 async function refreshKitchen(){
   try{
-    const all=await dbGet('/orders')||{},entries=Object.entries(all).filter(([,o])=>o&&o.at);
+    const all=await dbGet('/orders')||{},entries=[];Object.entries(all).forEach(([uid,orders])=>Object.entries(orders||{}).forEach(([id,o])=>{if(o&&o.at)entries.push([id,{...o,uid},uid]);}));
     const today=localDate(Date.now());
     const list=entries.filter(([,o])=>kitchenHistory?localDate(o.at)===$('historyDate').value:(o.status!=='Served'||!o.paid));
     list.sort((a,b)=>kitchenHistory?b[1].at-a[1].at:a[1].at-b[1].at);
     if(!kitchenHistory){
-      for(const [id,o] of list){const old=knownOrders.get(id);if(!old||old.edits!==(o.edits||[]).length||old.status!==o.status){if(knownOrders.size)beep();}knownOrders.set(id,{status:o.status,edits:(o.edits||[]).length});}
+      for(const [id,o,uid] of list){const old=knownOrders.get(uid+'/'+id);if(!old||old.edits!==(o.edits||[]).length||old.status!==o.status){if(knownOrders.size)beep();}knownOrders.set(uid+'/'+id,{status:o.status,edits:(o.edits||[]).length});}
     }
     $('summary').textContent=kitchenHistory?`${list.length} orders on ${$('historyDate').value}`:`${list.length} active orders · Today ${today}`;
     const host=$('kitchenOrders');host.replaceChildren();
     if(!list.length)safeText('p','No orders in this view.',host,'muted');
-    list.forEach(([id,o])=>makeOrderCard(id,o,host,true));
+    list.forEach(([id,o,uid])=>makeOrderCard(id,o,host,true,uid));
   }catch(e){$('summary').textContent='Database connection error: '+e.message;}
 }
 function initKitchen(){
@@ -372,23 +379,17 @@ $('search').addEventListener('input',renderMenu);
 $('cartBar').onclick=openCart;
 $('continueShopping').onclick=()=>$('cartDialog').close();
 $('placeOrder').onclick=placeOrEditOrder;
-$('sendOtp').addEventListener('click',e=>{e.preventDefault();startPhoneLogin();});
-$('loginForm').addEventListener('submit',e=>e.preventDefault());
-$('verifyOtp').onclick=verifyPhoneOtp;
-$('changeNumber').onclick=resetOtpForm;
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();continueGuest();});
+$('introEnter').onclick=()=>{ $('introScreen').classList.add('hidden'); showLogin(); }; 
 $('closeOrderDialog').onclick=()=>$('orderDialog').close();
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 renderChips();renderMenu();updateCartBar();
 if(isKitchen){
-  try{firebaseReady();initKitchen();}catch(e){$('summary').textContent=e.message;}
+  try{firebaseReady();(async()=>{try{if(!auth.currentUser||auth.currentUser.uid!==KITCHEN_UID){if(auth.currentUser)await auth.signOut();const email=prompt('Kitchen email address:');if(!email)return;const password=prompt('Kitchen password:');if(!password)return;await auth.signInWithEmailAndPassword(email.trim(),password);}if(auth.currentUser?.uid!==KITCHEN_UID)throw new Error('Access denied: this account is not the authorized Kitchen user.');initKitchen();}catch(e){$('summary').textContent='Kitchen login failed: '+e.message;}})();}catch(e){$('summary').textContent=e.message;}
 }else{
   showTab('menu');
-  if(!currentUser?.verified)showLogin();
-  else{
-    try{firebaseReady();}catch(e){toast(e.message);}
-  }
-  // Firebase auth state is authoritative; if the browser session expired, ask the customer to sign in again.
-  if(window.firebase){try{firebaseReady();auth.onAuthStateChanged(user=>{if(!user){currentUser=null;localStorage.removeItem('rph-user');showLogin();}else if(currentUser?.verified){hideLogin();}});}catch(e){console.warn(e);}}
+  if(currentUser){hideLogin();$('introScreen').classList.add('hidden');}else{$('introScreen').classList.remove('hidden');showLogin();}
+  firebaseReady();auth.onAuthStateChanged(user=>{if(user&&currentUser&&currentUser.uid!==user.uid){currentUser=null;localStorage.removeItem('rph-user');showLogin();}});
 }
 </script>
 </body>
