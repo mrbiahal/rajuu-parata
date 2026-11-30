@@ -47,7 +47,22 @@ header{text-align:center;letter-spacing:.02em}main{padding-bottom:11rem}
 .steps{display:flex;gap:4px;margin:.7rem 0}.steps span{flex:1;border-top:5px solid var(--ln);font-size:.75rem;padding-top:4px}.steps .done{border-color:#178a45;font-weight:700}
 .box button,.box a{margin:.3rem .4rem 0 0}a{color:var(--ac);font-weight:700}
 dialog input{width:100%;padding:.9rem;margin-top:.7rem;border-radius:12px;border:1px solid var(--ln);font:inherit}
-#login{position:fixed;inset:0;margin:auto;height:fit-content;max-height:100%;overflow:auto;z-index:50;box-shadow:0 0 0 100vmax #000d}
+#login{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:1.5rem;overflow:auto;z-index:50;color:#fff;background:linear-gradient(140deg,#2b0510,#8f1230,#d9304f,#6b1028);background-size:300% 300%;animation:flow 9s ease infinite alternate}
+.logo{width:110px;height:110px;margin:1rem auto;border-radius:32px;display:grid;place-items:center;font-size:3.2rem;font-weight:900;color:#8f1230;background:linear-gradient(145deg,#fff3c4,#ffbd3d);box-shadow:0 14px 0 #a96b0a,0 30px 40px #0008;animation:spin3d 4s ease-in-out infinite alternate}
+#lf{max-width:24rem;margin:auto;text-align:center}
+.glass{padding:1.25rem;border-radius:28px;background:#ffffff1f;border:1px solid #ffffff40;backdrop-filter:blur(14px);box-shadow:0 22px 45px #0006;animation:rise .8s .2s both}
+#login input{background:#fff;color:#1c1c22;transition:transform .2s}#login input:focus{transform:scale(1.03);outline:3px solid #ffbd3d}
+#otp{text-align:center;font-size:1.6rem;letter-spacing:.4em;animation:rise .5s both}
+#captcha{display:flex;justify-content:center;margin-top:.8rem}
+#lbtn{width:100%;margin-top:1rem;padding:1rem;border:0;color:#3b1600;background:#ffbd3d;box-shadow:0 6px 0 #a96b0a}
+#again{margin-top:1rem;background:none;color:#fff;border-color:#fff6}
+#lerr:not(:empty){margin:.9rem 0 0;padding:.8rem;border-radius:12px;background:#fff;color:#8f1230;font-weight:700;overflow-wrap:anywhere;animation:shake .45s}
+.food{position:fixed;font-size:2.4rem;opacity:.35;pointer-events:none;animation:float 5s ease-in-out infinite alternate}
+@keyframes flow{to{background-position:100% 100%}}
+@keyframes spin3d{from{transform:perspective(500px) rotateY(-35deg) rotateX(12deg)}to{transform:perspective(500px) rotateY(35deg) rotateX(-8deg) translateY(-10px)}}
+@keyframes rise{from{opacity:0;transform:perspective(700px) rotateX(35deg) translateY(50px)}}
+@keyframes float{to{transform:translateY(-35px) rotate(25deg)}}
+@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 @keyframes in{from{opacity:0;transform:perspective(700px) rotateX(14deg) translateY(20px)}}
 @keyframes sheet{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -64,7 +79,13 @@ dialog input{width:100%;padding:.9rem;margin-top:.7rem;border-radius:12px;border
 <section id="info" hidden></section>
 </main>
 <nav id="nav" hidden></nav>
-<dialog id="login"><form id="lf"><h2>Swagat hai</h2><input id="uname" required maxlength="30" placeholder="Aapka naam"><input id="uphone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10 digit mobile"><input id="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 digit OTP" aria-label="OTP" hidden><div id="captcha"></div><button id="lbtn" class="primary">Aage badhein</button><button id="again" type="button" hidden>Number badlein / dobara bhejein</button><p id="lerr" role="alert"></p></form></dialog>
+<dialog id="login">
+<span class="food" style="top:6%;left:7%">🫓</span><span class="food" style="top:14%;right:8%;animation-delay:-2s">🌯</span><span class="food" style="bottom:8%;left:10%;animation-delay:-3s">🍛</span>
+<form id="lf"><div class="logo">R</div><h2>Rajuu Parata House</h2><p id="lstep">Login karke order karein</p>
+<div class="glass"><input id="uname" required maxlength="30" placeholder="Aapka naam" aria-label="Naam"><input id="uphone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile" aria-label="Mobile">
+<input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" aria-label="OTP" hidden><div id="captcha"></div>
+<button id="lbtn" class="primary">OTP bhejein</button><p id="lerr" role="alert"></p></div>
+<button id="again" type="button" hidden>Number badlein / dobara bhejein</button></form></dialog>
 <button id="bar" class="primary" hidden></button>
 <dialog id="sheet"><h2>Aapka order</h2><div id="lines"></div><button id="send" class="primary">Order bhejein</button><button id="close">Naya item jodein</button><button id="cancel" hidden>Edit cancel karein</button><p id="err" role="alert"></p></dialog>
 <script>
@@ -279,12 +300,13 @@ else{
   show('menu');
   let sdk,confirmation,captcha;
   const load=src=>new Promise((ok,no)=>{const x=el('script','',document.head);x.onload=ok;x.onerror=no;x.src=src});
-  const done=verified=>{user={name:$('uname').value.trim(),phone:$('uphone').value,verified};localStorage.setItem('user',JSON.stringify(user));location.reload()};
+  const done=verified=>{user={name:$('uname').value.trim(),phone:$('uphone').value,verified};localStorage.setItem('user',JSON.stringify(user));$('lbtn').textContent='✓ Swagat hai!';setTimeout(()=>location.reload(),900)};
   $('again').onclick=()=>location.reload();
   $('lf').onsubmit=async e=>{
     e.preventDefault();if(!$('uname').value.trim())return;
     if(!FB.apiKey){done(false);return}
-    $('lbtn').disabled=true;$('lerr').textContent='';
+    const btn=$('lbtn'),label=btn.textContent;
+    btn.disabled=true;$('lerr').textContent='';btn.textContent='Ruko...';
     try{
       if(confirmation){await confirmation.confirm($('otp').value);done(true);return}
       if(!sdk){
@@ -292,12 +314,17 @@ else{
         await load(base+'app-compat.js');await load(base+'auth-compat.js');
         firebase.initializeApp(FB);sdk=firebase.auth();
       }
-      captcha=captcha||new firebase.auth.RecaptchaVerifier('captcha');
+      captcha=new firebase.auth.RecaptchaVerifier('captcha',{size:'compact'});
+      $('lstep').textContent='"I\'m not a robot" tick karein';
       confirmation=await sdk.signInWithPhoneNumber('+91'+$('uphone').value,captcha);
-      $('otp').hidden=false;$('otp').required=true;$('uphone').readOnly=true;$('again').hidden=false;
-      $('lbtn').textContent='OTP verify karein';
-    }catch(x){$('lerr').textContent='Nahi hua: '+(x.code||'internet check karein');$('again').hidden=false}
-    $('lbtn').disabled=false;
+      $('captcha').hidden=true;$('otp').hidden=false;$('otp').required=true;$('uphone').readOnly=true;$('again').hidden=false;
+      $('lstep').textContent='6 digit OTP daalein';btn.textContent='OTP verify karein';btn.disabled=false;$('otp').focus();
+    }catch(x){
+      const why={'auth/billing-not-enabled':'Asli SMS ke liye Firebase Blaze plan chahiye.','auth/operation-not-allowed':'Firebase mein Phone sign-in aur India SMS region allow karein.','auth/unauthorized-domain':'Ye domain Firebase mein jodein.','auth/captcha-check-failed':'reCAPTCHA ya domain check fail hua.','auth/invalid-app-credential':'reCAPTCHA verify nahi hua. Dobara try karein.','auth/invalid-verification-code':'OTP galat hai.','auth/code-expired':'OTP purana ho gaya, dobara bhejein.','auth/too-many-requests':'Bahut koshish ho gayi, baad mein try karein.'};
+      $('lerr').textContent=(why[x.code]||'OTP nahi gaya. Internet check karein.')+' ['+(x.code||x.message||'network')+']';
+      if(!confirmation&&captcha){captcha.clear();captcha=null;$('captcha').textContent=''}
+      $('again').hidden=false;btn.textContent=label;btn.disabled=false;$('lerr').scrollIntoView({block:'center'});
+    }
   };
   if(!user||(FB.apiKey&&!user.verified))$('login').show();
 }
@@ -305,4 +332,4 @@ setInterval(tick,1000);
 refresh();setInterval(refresh,4000);
 </script>
 </body>
-                                                                                                                        </html>
+</html>
