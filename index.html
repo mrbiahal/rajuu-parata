@@ -5,27 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rajuu Parata House</title>
 <style>
-:root{color-scheme:light dark;--bg:#faf6f0;--card:#fff;--tx:#201a15;--ln:#ddd3c6;--ac:#b83b12}
-@media(prefers-color-scheme:dark){:root{--bg:#15120f;--card:#221d18;--tx:#f3eee8;--ln:#40382f}}
+:root{color-scheme:light dark;--bg:#f4f4f6;--card:#fff;--tx:#1c1c22;--mu:#6c6c78;--ac:#d9304f;--ln:#e5e5ea}
+@media(prefers-color-scheme:dark){:root{--bg:#101014;--card:#1b1b21;--tx:#f2f2f5;--mu:#a2a2ae;--ac:#ff6079;--ln:#2e2e37}}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
-main{max-width:34rem;margin:auto;padding:1rem}
-.box{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:1rem;margin-bottom:.75rem;overflow-wrap:anywhere}
-.row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-input{width:4rem;padding:.6rem;font:inherit}
-button{width:100%;padding:.9rem;margin-top:.6rem;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:700}
+main{max-width:34rem;margin:auto;padding-bottom:7rem}
+header{padding:2.5rem 1.25rem 3rem;color:#fff;background:linear-gradient(135deg,#8f1230,#d9304f);border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:1.8rem}header p{margin:.4rem 0 0}
+#tools{position:sticky;top:0;z-index:3;background:var(--bg);padding:.75rem 1rem}
+#search{width:100%;margin-top:-2.2rem;padding:1rem;border:0;border-radius:16px;background:var(--card);color:var(--tx);font:inherit;box-shadow:0 8px 24px #0003}
+#chips{display:flex;gap:.5rem;overflow-x:auto;padding-top:.75rem}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:.55rem 1rem;transition:transform .12s}
+button:active{transform:scale(.93)}
+.on,.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+.box,.item{background:var(--card);margin:.75rem 1rem;padding:1rem;border-radius:22px;box-shadow:0 6px 18px #00000014;overflow-wrap:anywhere}
+.item{display:flex;justify-content:space-between;gap:1rem;min-height:150px;animation:in .5s both}
+.item h3{margin:.5rem 0 .3rem;font-size:1.1rem}.item small{color:var(--mu)}
+.mark{display:inline-grid;place-items:center;width:17px;height:17px;border:2px solid #178a45;border-radius:4px}
+.mark:after{content:"";width:7px;height:7px;border-radius:50%;background:#178a45}
+.non{border-color:#b3261e}.non:after{background:#b3261e}
+.side{position:relative;width:124px;flex:none;padding-bottom:20px}
+.thumb{position:relative;width:124px;height:118px;border-radius:18px;overflow:hidden;display:grid;place-items:center;font-size:2.6rem;font-weight:800;color:#fff;background:linear-gradient(145deg,#f08a5d,#8f1230)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ctl{position:absolute;bottom:4px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--ac);border-radius:12px;color:var(--ac);box-shadow:0 4px 12px #0003}
+.ctl button{border:0;background:none;color:var(--ac);padding:.5rem .8rem;flex:1}
+#bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:32rem;margin:auto;padding:1.1rem;z-index:4;animation:in .35s}
+dialog{width:100%;max-width:34rem;margin:auto auto 0;border:0;border-radius:26px 26px 0 0;padding:1.25rem;background:var(--card);color:var(--tx)}
+dialog[open]{animation:sheet .35s ease-out}dialog::backdrop{background:#000a}
+dialog button{width:100%;margin-top:.7rem;padding:.9rem}
+.line{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--ln)}
+#msg{margin:.75rem 1rem;font-weight:700;color:var(--ac)}
+@keyframes in{from{opacity:0;transform:perspective(700px) rotateX(14deg) translateY(20px)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
-<h1 id="title"></h1>
+<header><h1 id="title"></h1><p id="sub"></p></header>
+<div id="tools"><input id="search" type="search" placeholder="Parata, roll, biryani dhundein" aria-label="Menu search"><div id="chips"></div></div>
 <p id="msg" role="status"></p>
-<div id="menu"></div>
 <div id="orders"></div>
+<div id="menu"></div>
 </main>
+<button id="bar" class="primary" hidden></button>
+<dialog id="sheet"><h2>Aapka order</h2><div id="lines"></div><button id="send" class="primary">Order bhejein</button><button id="close">Aur add karein</button><p id="err" role="alert"></p></dialog>
 <script>
 // ===== YAHAN BADLEIN =====
 const NAME='Rajuu Parata House';
-const DB=''; // Firebase Realtime Database URL; khali = demo mode (sirf isi browser mein)
+const DB=''; // Firebase Realtime Database URL
 const MENU=[
  ['Aloo Parata',40],['Gobi Parata',50],['Paneer Parata',70],['Egg Parata',60],
  ['Veg Roll',50],['Egg Roll',60],['Chicken Roll',90],['Paneer Roll',80],
@@ -34,59 +62,78 @@ const MENU=[
 // =========================
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const kitchen=q.get('view')==='kitchen', table=Math.floor(Number(q.get('table')))||1;
-let mine=[],seen=null,busy=false;
+let mine=[],seen=null,cart={},cat='Sab',busy=false;
 try{mine=JSON.parse(sessionStorage.getItem('mine'))||[]}catch(e){}
+const url=p=>DB.replace(/\/$/,'')+p;
 const local=()=>JSON.parse(localStorage.getItem('orders')||'{}');
 async function read(){
   if(!DB)return local();
-  const r=await fetch(DB.replace(/\/$/,'')+'/orders.json');
-  if(!r.ok)throw 0;return await r.json()||{};
+  const r=await fetch(url('/orders.json'));if(!r.ok)throw 0;return await r.json()||{};
 }
 async function write(id,data){
   if(!DB){const all=local();all[id]={...all[id],...data};localStorage.setItem('orders',JSON.stringify(all));return}
-  const r=await fetch(DB.replace(/\/$/,'')+'/orders/'+id+'.json',{method:'PATCH',body:JSON.stringify(data)});
-  if(!r.ok)throw 0;
+  const r=await fetch(url('/orders/'+id+'.json'),{method:'PATCH',body:JSON.stringify(data)});if(!r.ok)throw 0;
 }
 function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
 function card(id,o){
-  const c=el('div','',$('orders'),'box');
-  el('h2','Order #'+o.no+' · Table '+o.table,c);
-  let total=0;
-  (o.items||[]).forEach(x=>{const m=MENU[x.i];if(!m)return;total+=m[1]*x.q;el('div',x.q+' × '+m[0],c)});
-  el('p','Total ₹'+total+' · '+o.status,c);
+  const c=el('div','',$('orders'),'box');el('h3','Order #'+o.no+' · Table '+o.table,c);
+  let total=0;(o.items||[]).forEach(x=>{const m=MENU[x.i];if(!m)return;total+=m[1]*x.q;el('div',x.q+' × '+m[0],c)});
+  el('p','₹'+total+' · '+o.status,c);
   const next={Naya:'Ban raha hai','Ban raha hai':'Served'}[o.status];
-  if(kitchen&&next){const b=el('button',next+' mark karein',c);b.onclick=async()=>{b.disabled=true;try{await write(id,{status:next});refresh()}catch(e){b.disabled=false;$('msg').textContent='Update nahi hua.'}}}
+  if(kitchen&&next){const b=el('button',next+' mark karein',c,'primary');b.onclick=async()=>{b.disabled=true;try{await write(id,{status:next});refresh()}catch(e){b.disabled=false}}}
 }
 async function refresh(){
   try{
-    const all=await read();
-    let list=Object.entries(all).filter(([id,o])=>o&&(kitchen?o.status!=='Served':mine.includes(id)));
-    list.sort((a,b)=>a[1].at-b[1].at);
-    if(kitchen){
-      if(seen&&list.some(([id])=>!seen.has(id))){$('msg').textContent='🔔 Naya order aaya!';navigator.vibrate&&navigator.vibrate(300)}
-      seen=new Set(list.map(x=>x[0]));
-    }
-    $('orders').textContent='';
-    list.forEach(([id,o])=>card(id,o));
-    if(kitchen&&!list.length)el('p','Abhi koi order nahi.',$('orders'));
+    const list=Object.entries(await read()).filter(([id,o])=>o&&(kitchen?o.status!=='Served':mine.includes(id))).sort((a,b)=>a[1].at-b[1].at);
+    if(kitchen){if(seen&&list.some(([id])=>!seen.has(id))){$('msg').textContent='🔔 Naya order aaya!';navigator.vibrate&&navigator.vibrate(300)}seen=new Set(list.map(x=>x[0]))}
+    $('orders').textContent='';list.forEach(([id,o])=>card(id,o));
+    if(kitchen&&!list.length)el('p','Abhi koi order nahi.',$('orders'),'box');
   }catch(e){$('msg').textContent='Connection nahi ho raha.'}
 }
-$('title').textContent=NAME+(kitchen?' · Kitchen':' · Table '+table);
-if(!kitchen){
-  MENU.forEach(([n,p],i)=>{const r=el('label','',$('menu'),'box row');el('span',n+' · ₹'+p,r);const x=el('input','',r);x.type='number';x.min=0;x.max=20;x.value=0;x.dataset.i=i});
-  const b=el('button','Order karein',$('menu'));
-  b.onclick=async()=>{
-    const items=[...document.querySelectorAll('[data-i]')].map(x=>({i:+x.dataset.i,q:Math.min(20,Math.floor(+x.value))})).filter(x=>x.q>0);
-    if(!items.length){$('msg').textContent='Pehle quantity chunein.';return}
-    if(busy)return;busy=true;b.disabled=true;
-    const id=Date.now()+'-'+Math.random().toString(36).slice(2,8), no=1000+Math.floor(Math.random()*9000);
+const picked=()=>Object.entries(cart).filter(x=>x[1]>0).map(([i,n])=>({i:+i,q:n}));
+function totals(){
+  const p=picked(),count=p.reduce((s,x)=>s+x.q,0),sum=p.reduce((s,x)=>s+x.q*MENU[x.i][1],0);
+  $('bar').hidden=!count;$('bar').textContent=count+' item · ₹'+sum+'  |  Cart dekhein →';return sum;
+}
+function control(i,box){
+  box.textContent='';
+  const add=d=>{cart[i]=Math.max(0,Math.min(20,(cart[i]||0)+d));control(i,box);totals()};
+  if(!cart[i]){el('button','ADD +',box).onclick=()=>add(1);return}
+  const m=el('button','−',box);el('b',cart[i],box);const p=el('button','+',box);
+  m.setAttribute('aria-label','Kam karein');p.setAttribute('aria-label','Jodein');m.onclick=()=>add(-1);p.onclick=()=>add(1);
+}
+function filter(){
+  const s=$('search').value.toLowerCase();
+  document.querySelectorAll('.item').forEach(r=>r.hidden=!(r.dataset.n.toLowerCase().includes(s)&&(cat==='Sab'||r.dataset.n.endsWith(cat))));
+}
+$('title').textContent=NAME;$('sub').textContent=kitchen?'Kitchen orders':'Table '+table+' · Yahin se order karein';
+if(kitchen)$('tools').hidden=true;
+else{
+  ['Sab','Parata','Roll','Biryani'].forEach(c=>{const b=el('button',c,$('chips'),c===cat?'on':'');b.onclick=()=>{cat=c;[...$('chips').children].forEach(x=>x.className=x===b?'on':'');filter()}});
+  MENU.forEach(([n,price],i)=>{
+    const r=el('div','',$('menu'),'item');r.dataset.n=n;r.style.animationDelay=i*60+'ms';
+    const info=el('div','',r);el('span','',info,/Egg|Chicken/.test(n)?'mark non':'mark');el('h3',n,info);el('b','₹'+price,info);
+    const side=el('div','',r,'side'),th=el('div',n[0],side,'thumb'),img=el('img','',th);
+    img.alt=n;img.onerror=()=>img.remove();img.src=n.toLowerCase().replace(/ /g,'-')+'.jpg';
+    control(i,el('div','',side,'ctl'));
+  });
+  $('search').oninput=filter;
+  $('bar').onclick=()=>{
+    $('lines').textContent='';$('err').textContent='';
+    picked().forEach(x=>{const l=el('div','',$('lines'),'line');el('span',x.q+' × '+MENU[x.i][0],l);el('b','₹'+x.q*MENU[x.i][1],l)});
+    el('h3','Total ₹'+totals()+' · Payment counter par',$('lines'));$('sheet').showModal();
+  };
+  $('close').onclick=()=>$('sheet').close();
+  $('send').onclick=async()=>{
+    const items=picked();if(busy||!items.length)return;busy=true;
+    const id=Date.now()+'-'+Math.random().toString(36).slice(2,8),no=1000+Math.floor(Math.random()*9000);
     try{
       await write(id,{no,table,items,status:'Naya',at:Date.now()});
       mine.push(id);try{sessionStorage.setItem('mine',JSON.stringify(mine))}catch(e){}
-      document.querySelectorAll('[data-i]').forEach(x=>x.value=0);
-      $('msg').textContent='Order #'+no+' bhej diya! Payment counter par karein.';scrollTo(0,0);refresh();
-    }catch(e){$('msg').textContent='Order nahi gaya. Dobara try karein.'}
-    busy=false;b.disabled=false;
+      cart={};document.querySelectorAll('.ctl').forEach((b,i)=>control(i,b));totals();
+      $('sheet').close();$('msg').textContent='✓ Order #'+no+' bhej diya!';scrollTo(0,0);refresh();
+    }catch(e){$('err').textContent='Order nahi gaya. Dobara try karein.'}
+    busy=false;
   };
 }
 refresh();setInterval(refresh,4000);
