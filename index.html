@@ -332,4 +332,226 @@ setInterval(tick,1000);
 refresh();setInterval(refresh,4000);
 </script>
 </body>
+                                                              </html>hrow 0;return await r.json()||{};
+}
+async function write(id,data){
+  if(!DB){const all=local();all[id]={...all[id],...data};localStorage.setItem('orders',JSON.stringify(all));return}
+  const r=await fetch(url('/orders/'+id+'.json'),{method:'PATCH',body:JSON.stringify(data)});if(!r.ok)throw 0;
+}
+function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+const dayOf=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const clock=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+const qty=(l,i)=>((l||[]).find(x=>x.i===i)||{q:0}).q;
+async function nextNo(day){
+  let n;
+  if(!DB){n=(+localStorage.getItem('counter-'+day)||0)+1;localStorage.setItem('counter-'+day,n)}
+  else for(let t=0;t<15&&!n;t++){
+    const u=url('/counters/'+day+'.json'),r=await fetch(u,{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
+    if(!r.ok)throw 0;
+    const next=(await r.json()||0)+1;
+    const w=await fetch(u,{method:'PUT',headers:{'if-match':r.headers.get('ETag')},body:JSON.stringify(next)});
+    if(w.ok)n=next;else if(w.status!==412)throw 0;
+  }
+  if(!n)throw 0;
+  return String(SHOP).padStart(2,'0')+String(n).padStart(2,'0');
+}
+function enableSound(){try{audio=audio||new AudioContext();audio.resume()}catch(e){}}
+function notify(text){
+  $('msg').textContent='🔔 '+text;navigator.vibrate&&navigator.vibrate([300,100,300]);
+  if(audio){const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=880;o.start();o.stop(audio.currentTime+.6)}
+}
+let user=null;try{user=JSON.parse(localStorage.getItem('user'))}catch(e){}
+const amount=o=>(o.items||[]).reduce((t,x)=>t+(MENU[x.i]?MENU[x.i][1]*x.q:0),0);
+function bill(o){
+  const items=(o.items||[]).filter(x=>MENU[x.i]),c=document.createElement('canvas');c.width=600;c.height=330+items.length*44;
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#111';let y=60;
+  const line=(a,b,size=24)=>{g.font=size+'px sans-serif';g.textAlign='left';g.fillText(a,30,y,b?400:540);if(b){g.textAlign='right';g.fillText(b,570,y)}y+=44};
+  line(NAME,'',34);line('Order bill #'+o.no+' · Table '+o.table);line(new Date(o.at).toLocaleString('en-IN'));
+  items.forEach(x=>line(x.q+' × '+MENU[x.i][0],'₹'+x.q*MENU[x.i][1]));
+  line('Total','₹'+amount(o),30);line(o.paid?'Payment: mila (dukan ne confirm kiya)':'Payment: baaki');
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='bill-'+o.no+'.png';a.click();
+}
+function show(tab){
+  document.body.dataset.tab=tab;$('tools').hidden=$('menu').hidden=tab!=='menu';$('orders').hidden=tab!=='orders';$('info').hidden=tab!=='info';
+  [...$('nav').children].forEach(b=>b.className=b.dataset.t===tab?'on':'');scrollTo(0,0);
+}
+function card(id,o){
+  const c=el('div','',$('orders'),'box');el('h3','Order #'+o.no+' · Table '+o.table,c);
+  let total=0;(o.items||[]).forEach(x=>{const m=MENU[x.i];if(!m)return;total+=m[1]*x.q;el('div',x.q+' × '+m[0],c)});
+  el('p','₹'+total+' · '+o.status+' · '+clock(o.at),c);
+  if(o.edits){
+    el('b','✏️ Order edit hua ('+o.edits.length+' baar)',c);
+    const d=el('details','',c);el('summary','View more',d);d.open=opened.has(id);
+    d.ontoggle=()=>d.open?opened.add(id):opened.delete(id);
+    o.edits.forEach(e=>{el('p',clock(e.at)+' par badlav:',d);MENU.forEach((m,i)=>{const a=qty(e.before,i),b=qty(e.after,i);if(a!==b)el('div',m[0]+': '+a+' → '+b,d)})});
+  }
+  const left=o.at+EDIT_MS-Date.now();
+  if(kitchen&&o.name)el('p',o.name+' · '+o.phone,c);
+  if(kitchen&&!history&&!o.paid){const b=el('button','Payment mila mark karein',c);b.onclick=async()=>{b.disabled=true;try{await write(id,{paid:true});refresh()}catch(e){b.disabled=false}}}
+  if(!kitchen){
+    const steps=el('div','',c,'steps'),at=['Naya','Ban raha hai','Served'].indexOf(o.status);
+    ['Order mila','Ban raha hai','Served'].forEach((t,i)=>el('span',t,steps,i<=at?'done':''));
+    el('b',o.paid?'✓ Payment confirm':'Payment baaki',c);el('br','',c);
+    el('button','Bill download',c).onclick=()=>bill(o);
+    if(INFO.upi&&!o.paid&&(left<=0||o.status!=='Naya')){const a=el('a','UPI se ₹'+amount(o)+' pay karein',c);a.href='upi://pay?pa='+INFO.upi+'&pn='+encodeURIComponent(NAME)+'&am='+amount(o)+'&cu=INR&tn=Order-'+o.no}
+  }
+  if(kitchen&&!history){
+    const next={Naya:'Ban raha hai','Ban raha hai':'Served'}[o.status];
+    if(o.status==='Naya'&&left>0)el('small','Customer 1 minute tak edit kar sakta hai. ',c);
+    if(next){const b=el('button',next+' mark karein',c,'primary');b.onclick=async()=>{b.disabled=true;try{await write(id,{status:next});refresh()}catch(e){b.disabled=false}}}
+  }
+  if(!kitchen&&o.status==='Naya'&&!o.paid&&left>0){
+    const b=el('button','',c,'primary');b.dataset.end=o.at+EDIT_MS;tick();
+    b.onclick=()=>{enableSound();editing={id,at:o.at};cart={};(o.items||[]).forEach(x=>cart[x.i]=x.q);redraw();openSheet()};
+  }
+}
+async function refresh(){
+  try{
+    const all=Object.entries(await read()).filter(x=>x[1]&&x[1].at);
+    const watch=all.filter(([id])=>kitchen||mine.includes(id)),now=new Map();
+    watch.forEach(([id,o])=>{
+      const state={status:o.status,edits:(o.edits||[]).length},old=seen&&seen.get(id);now.set(id,state);
+      if(!seen)return;
+      if(kitchen){if(!old)notify('Naya order #'+o.no+' · Table '+o.table);else if(state.edits>old.edits)notify('Order #'+o.no+' edit hua')}
+      else if(old&&old.status!==o.status)notify('Order #'+o.no+': '+o.status);
+    });
+    seen=now;
+    let list=watch.filter(([id,o])=>history?dayOf(o.at)===$('date').value:kitchen?o.status!=='Served'||!o.paid:true);
+    list.sort((a,b)=>history||!kitchen?b[1].at-a[1].at:a[1].at-b[1].at);
+    const sales=list.reduce((s,[,o])=>s+(o.status==='Served'?(o.items||[]).reduce((t,x)=>t+(MENU[x.i]?MENU[x.i][1]*x.q:0),0):0),0);
+    $('summary').textContent=history?list.length+' orders · Served bikri ₹'+sales:'';
+    $('orders').textContent='';list.forEach(([id,o])=>card(id,o));
+    if(!list.length)el('p','Koi order nahi.',$('orders'),'box');
+  }catch(e){$('msg').textContent='Connection nahi ho raha.'}
+}
+function redraw(){document.querySelectorAll('.ctl').forEach((b,i)=>control(i,b));totals()}
+function endEdit(){editing=null;cart={};$('sheet').close();redraw()}
+function openSheet(){
+  $('lines').textContent='';$('err').textContent='';
+  picked().forEach(x=>{
+    const l=el('div','',$('lines'),'line'),info=el('div','',l);
+    el('div',MENU[x.i][0],info);el('b','₹'+x.q*MENU[x.i][1],info);
+    const acts=el('div','',l,'acts');
+    [['−',x.q-1,'Kam karein'],[x.q],['+',x.q+1,'Jodein'],['Hatao',0,'Item hatayein']].forEach(([t,n,label])=>{
+      if(n===undefined){el('b',t,acts);return}
+      const b=el('button',t,acts);b.setAttribute('aria-label',label);
+      b.onclick=()=>{cart[x.i]=Math.max(0,Math.min(20,n));redraw();openSheet()};
+    });
+  });
+  if(!picked().length)el('p','Cart khali hai. Naya item jodein.',$('lines'));
+  el('h3','Total ₹'+totals()+' · Payment counter par',$('lines'));
+  $('send').textContent=editing?'Order update karein':'Order bhejein';$('cancel').hidden=!editing;
+  if(!$('sheet').open)$('sheet').showModal();
+}
+function tick(){
+  document.querySelectorAll('[data-end]').forEach(b=>{const s=Math.ceil((b.dataset.end-Date.now())/1000);b.textContent='Edit order ('+s+'s)';b.hidden=s<=0});
+  if(editing&&Date.now()-editing.at>=EDIT_MS){endEdit();$('msg').textContent='Edit ka 1 minute khatam ho gaya.'}
+}
+const picked=()=>Object.entries(cart).filter(x=>x[1]>0).map(([i,n])=>({i:+i,q:n}));
+function totals(){
+  const p=picked(),count=p.reduce((s,x)=>s+x.q,0),sum=p.reduce((s,x)=>s+x.q*MENU[x.i][1],0);
+  $('bar').hidden=!count&&!editing;$('bar').textContent=(editing?'✏️ Edit · ':'')+count+' item · ₹'+sum+'  |  Cart dekhein →';return sum;
+}
+function control(i,box){
+  box.textContent='';
+  const add=d=>{cart[i]=Math.max(0,Math.min(20,(cart[i]||0)+d));control(i,box);totals()};
+  if(!cart[i]){el('button','ADD +',box).onclick=()=>add(1);return}
+  const m=el('button','−',box);el('b',cart[i],box);const p=el('button','+',box);
+  m.setAttribute('aria-label','Kam karein');p.setAttribute('aria-label','Jodein');m.onclick=()=>add(-1);p.onclick=()=>add(1);
+}
+function filter(){
+  const s=$('search').value.toLowerCase();
+  document.querySelectorAll('.item').forEach(r=>r.hidden=!(r.dataset.n.toLowerCase().includes(s)&&(cat==='Sab'||r.dataset.n.endsWith(cat))));
+}
+$('title').textContent=NAME;$('sub').textContent=kitchen?'Kitchen orders':'Table '+table+' · Yahin se order karein';
+if(kitchen)$('tools').hidden=true;
+else{
+  ['Sab','Parata','Roll','Biryani'].forEach(c=>{const b=el('button',c,$('chips'),c===cat?'on':'');b.onclick=()=>{cat=c;[...$('chips').children].forEach(x=>x.className=x===b?'on':'');filter()}});
+  MENU.forEach(([n,price],i)=>{
+    const r=el('div','',$('menu'),'item');r.dataset.n=n;r.style.animationDelay=i*60+'ms';
+    const info=el('div','',r);el('span','',info,/Egg|Chicken/.test(n)?'mark non':'mark');el('h3',n,info);el('b','₹'+price,info);
+    const side=el('div','',r,'side'),th=el('div',n[0],side,'thumb'),img=el('img','',th);
+    img.alt=n;img.onerror=()=>img.remove();img.src=n.toLowerCase().replace(/ /g,'-')+'.jpg';
+    control(i,el('div','',side,'ctl'));
+  });
+  $('search').oninput=filter;
+  $('bar').onclick=openSheet;
+  $('close').onclick=()=>{$('sheet').close();show('menu')};
+  $('cancel').onclick=endEdit;
+  $('send').onclick=async()=>{
+    const items=picked();
+    if(!user||(FB.apiKey&&!user.verified)){$('sheet').close();$('login').show();return}
+    if(!items.length){$('err').textContent='Kam se kam 1 item chunein.';return}
+    if(busy)return;busy=true;$('send').disabled=true;enableSound();
+    try{
+      if(editing){
+        const id=editing.id,o=(await read())[id];
+        if(!o||o.status!=='Naya'||o.paid||Date.now()-o.at>=EDIT_MS){endEdit();$('msg').textContent='Ab edit nahi ho sakta.'}
+        else{
+          if(JSON.stringify(items.map(x=>[x.i,x.q]))!==JSON.stringify(o.items.map(x=>[x.i,x.q])))await write(id,{items,edits:[...(o.edits||[]),{at:Date.now(),before:o.items,after:items}]});
+          endEdit();$('msg').textContent='✓ Order #'+o.no+' update ho gaya.';
+        }
+      }else{
+        const day=dayOf(Date.now());
+        if(!pending||pending.day!==day)pending={day,no:await nextNo(day),id:Date.now()+'-'+Math.random().toString(36).slice(2,8)};
+        const {id,no}=pending;
+        await write(id,{no,table,items,name:user.name,phone:user.phone,status:'Naya',at:Date.now()});
+        pending=null;mine.push(id);try{localStorage.setItem('mine',JSON.stringify(mine))}catch(e){}
+        cart={};redraw();$('sheet').close();$('msg').textContent='✓ Order #'+no+' bhej diya!';
+      }
+      show('orders');refresh();
+    }catch(e){$('err').textContent='Order nahi gaya. Dobara try karein.'}
+    busy=false;$('send').disabled=false;
+  };
+}
+if(kitchen){
+  $('ktools').hidden=false;$('date').value=dayOf(Date.now());
+  const view=h=>{history=h;$('date').hidden=!h;$('hist').className=h?'on':'';$('live').className=h?'':'on';refresh()};
+  $('live').onclick=()=>view(false);$('hist').onclick=()=>view(true);$('date').onchange=refresh;
+  $('sound').onclick=()=>{enableSound();notify('Sound chalu hai');$('sound').textContent='🔔 Sound chalu'};
+}
+else{
+  $('nav').hidden=false;
+  [['menu','🍽️ Menu'],['orders','🧾 Orders'],['info','ℹ️ Dukan']].forEach(([t,l])=>{const b=el('button',l,$('nav'));b.dataset.t=t;b.onclick=()=>show(t)});
+  const box=el('div','',$('info'),'box');el('h2',NAME,box);
+  const add=(label,value,href)=>{if(!value)return;const p=el('p',label+': ',box);const a=el(href?'a':'span',value,p);if(href)a.href=href};
+  add('Pata',INFO.address);add('Timing',INFO.timing);add('Call',INFO.phone,'tel:'+INFO.phone);add('WhatsApp',INFO.whatsapp,'https://wa.me/91'+INFO.whatsapp);
+  add('Instagram',INFO.instagram,'https://instagram.com/'+INFO.instagram);add('Facebook',INFO.facebook,'https://facebook.com/'+INFO.facebook);
+  if(!box.querySelector('p'))el('p','Dukan ki details jald aayengi.',box);
+  if(user)el('button','Logout',box).onclick=()=>{localStorage.removeItem('user');localStorage.removeItem('mine');location.reload()};
+  show('menu');
+  let sdk,confirmation,captcha;
+  const load=src=>new Promise((ok,no)=>{const x=el('script','',document.head);x.onload=ok;x.onerror=no;x.src=src});
+  const done=verified=>{user={name:$('uname').value.trim(),phone:$('uphone').value,verified};localStorage.setItem('user',JSON.stringify(user));$('lbtn').textContent='✓ Swagat hai!';setTimeout(()=>location.reload(),900)};
+  $('again').onclick=()=>location.reload();
+  $('lf').onsubmit=async e=>{
+    e.preventDefault();if(!$('uname').value.trim())return;
+    if(!FB.apiKey){done(false);return}
+    const btn=$('lbtn'),label=btn.textContent;
+    btn.disabled=true;$('lerr').textContent='';btn.textContent='Ruko...';
+    try{
+      if(confirmation){await confirmation.confirm($('otp').value);done(true);return}
+      if(!sdk){
+        const base='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+        await load(base+'app-compat.js');await load(base+'auth-compat.js');
+        firebase.initializeApp(FB);sdk=firebase.auth();
+      }
+      captcha=new firebase.auth.RecaptchaVerifier('captcha',{size:'compact'});
+      $('lstep').textContent='"I\'m not a robot" tick karein';
+      confirmation=await sdk.signInWithPhoneNumber('+91'+$('uphone').value,captcha);
+      $('captcha').hidden=true;$('otp').hidden=false;$('otp').required=true;$('uphone').readOnly=true;$('again').hidden=false;
+      $('lstep').textContent='6 digit OTP daalein';btn.textContent='OTP verify karein';btn.disabled=false;$('otp').focus();
+    }catch(x){
+      const why={'auth/billing-not-enabled':'Asli SMS ke liye Firebase Blaze plan chahiye.','auth/operation-not-allowed':'Firebase mein Phone sign-in aur India SMS region allow karein.','auth/unauthorized-domain':'Ye domain Firebase mein jodein.','auth/captcha-check-failed':'reCAPTCHA ya domain check fail hua.','auth/invalid-app-credential':'reCAPTCHA verify nahi hua. Dobara try karein.','auth/invalid-verification-code':'OTP galat hai.','auth/code-expired':'OTP purana ho gaya, dobara bhejein.','auth/too-many-requests':'Bahut koshish ho gayi, baad mein try karein.'};
+      $('lerr').textContent=(why[x.code]||'OTP nahi gaya. Internet check karein.')+' ['+(x.code||x.message||'network')+']';
+      if(!confirmation&&captcha){captcha.clear();captcha=null;$('captcha').textContent=''}
+      $('again').hidden=false;btn.textContent=label;btn.disabled=false;$('lerr').scrollIntoView({block:'center'});
+    }
+  };
+  if(!user||(FB.apiKey&&!user.verified))$('login').show();
+}
+setInterval(tick,1000);
+refresh();setInterval(refresh,4000);
+</script>
+</body>
 </html>
