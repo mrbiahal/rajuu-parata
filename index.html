@@ -1,557 +1,395 @@
 <!doctype html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170d18">
 <title>Rajuu Parata House</title>
 <style>
-:root{color-scheme:light dark;--bg:#f4f4f6;--card:#fff;--tx:#1c1c22;--mu:#6c6c78;--ac:#d9304f;--ln:#e5e5ea}
-@media(prefers-color-scheme:dark){:root{--bg:#101014;--card:#1b1b21;--tx:#f2f2f5;--mu:#a2a2ae;--ac:#ff6079;--ln:#2e2e37}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
-main{max-width:34rem;margin:auto;padding-bottom:7rem}
-header{padding:2.5rem 1.25rem 3rem;color:#fff;background:linear-gradient(135deg,#8f1230,#d9304f);border-radius:0 0 28px 28px}
-header h1{margin:0;font-size:1.8rem}header p{margin:.4rem 0 0}
-#tools{position:sticky;top:0;z-index:3;background:var(--bg);padding:.75rem 1rem}
-#search{width:100%;margin-top:-2.2rem;padding:1rem;border:0;border-radius:16px;background:var(--card);color:var(--tx);font:inherit;box-shadow:0 8px 24px #0003}
-#chips{display:flex;gap:.5rem;overflow-x:auto;padding-top:.75rem}
-button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:.55rem 1rem;transition:transform .12s}
-button:active{transform:scale(.93)}
-.on,.primary{background:var(--ac);border-color:var(--ac);color:#fff}
-.box,.item{background:var(--card);margin:.75rem 1rem;padding:1rem;border-radius:22px;box-shadow:0 6px 18px #00000014;overflow-wrap:anywhere}
-.item{display:flex;justify-content:space-between;gap:1rem;min-height:150px;animation:in .5s both}
-.item h3{margin:.5rem 0 .3rem;font-size:1.1rem}.item small{color:var(--mu)}
-.mark{display:inline-grid;place-items:center;width:17px;height:17px;border:2px solid #178a45;border-radius:4px}
-.mark:after{content:"";width:7px;height:7px;border-radius:50%;background:#178a45}
-.non{border-color:#b3261e}.non:after{background:#b3261e}
-.side{position:relative;width:124px;flex:none;padding-bottom:20px}
-.thumb{position:relative;width:124px;height:118px;border-radius:18px;overflow:hidden;display:grid;place-items:center;font-size:2.6rem;font-weight:800;color:#fff;background:linear-gradient(145deg,#f08a5d,#8f1230)}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ctl{position:absolute;bottom:4px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--ac);border-radius:12px;color:var(--ac);box-shadow:0 4px 12px #0003}
-.ctl button{border:0;background:none;color:var(--ac);padding:.5rem .8rem;flex:1}
-#bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:32rem;margin:auto;padding:1.1rem;z-index:4;animation:in .35s}
-dialog{width:100%;max-width:34rem;margin:auto auto 0;border:0;border-radius:26px 26px 0 0;padding:1.25rem;background:var(--card);color:var(--tx)}
-dialog[open]{animation:sheet .35s ease-out}dialog::backdrop{background:#000a}
-dialog>button{width:100%;margin-top:.7rem;padding:.9rem}
-.line{flex-wrap:wrap;align-items:center}.acts{display:flex;align-items:center;gap:.5rem}
-.line{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--ln)}
-#msg{margin:.75rem 1rem;font-weight:700;color:var(--ac)}
-#msg:not(:empty){position:sticky;top:0;z-index:6;padding:.9rem;border-radius:14px;background:var(--ac);color:#fff}
-#ktools{padding:.75rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem}#date{padding:.5rem;font:inherit;border-radius:12px}#summary{width:100%;margin:0}
-details{margin:.5rem 0}summary{cursor:pointer;color:var(--ac);font-weight:700}
-header{text-align:center;letter-spacing:.02em}main{padding-bottom:11rem}
-#menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.item{flex-direction:column-reverse;justify-content:flex-end;margin:0;padding:10px}.side{width:100%}.thumb{width:100%;height:130px}
-#nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:8px;background:var(--card);border-top:1px solid var(--ln);z-index:4}#nav button{flex:1}
-#bar{bottom:76px}body:not([data-tab=menu]) #bar{display:none}
-.steps{display:flex;gap:4px;margin:.7rem 0}.steps span{flex:1;border-top:5px solid var(--ln);font-size:.75rem;padding-top:4px}.steps .done{border-color:#178a45;font-weight:700}
-.box button,.box a{margin:.3rem .4rem 0 0}a{color:var(--ac);font-weight:700}
-dialog input{width:100%;padding:.9rem;margin-top:.7rem;border-radius:12px;border:1px solid var(--ln);font:inherit}
-#login{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:1.5rem;overflow:auto;z-index:50;color:#fff;background:linear-gradient(140deg,#2b0510,#8f1230,#d9304f,#6b1028);background-size:300% 300%;animation:flow 9s ease infinite alternate}
-.logo{width:110px;height:110px;margin:1rem auto;border-radius:32px;display:grid;place-items:center;font-size:3.2rem;font-weight:900;color:#8f1230;background:linear-gradient(145deg,#fff3c4,#ffbd3d);box-shadow:0 14px 0 #a96b0a,0 30px 40px #0008;animation:spin3d 4s ease-in-out infinite alternate}
-#lf{max-width:24rem;margin:auto;text-align:center}
-.glass{padding:1.25rem;border-radius:28px;background:#ffffff1f;border:1px solid #ffffff40;backdrop-filter:blur(14px);box-shadow:0 22px 45px #0006;animation:rise .8s .2s both}
-#login input{background:#fff;color:#1c1c22;transition:transform .2s}#login input:focus{transform:scale(1.03);outline:3px solid #ffbd3d}
-#otp{text-align:center;font-size:1.6rem;letter-spacing:.4em;animation:rise .5s both}
-#captcha{display:flex;justify-content:center;margin-top:.8rem}
-#lbtn{width:100%;margin-top:1rem;padding:1rem;border:0;color:#3b1600;background:#ffbd3d;box-shadow:0 6px 0 #a96b0a}
-#again{margin-top:1rem;background:none;color:#fff;border-color:#fff6}
-#lerr:not(:empty){margin:.9rem 0 0;padding:.8rem;border-radius:12px;background:#fff;color:#8f1230;font-weight:700;overflow-wrap:anywhere;animation:shake .45s}
-.food{position:fixed;font-size:2.4rem;opacity:.35;pointer-events:none;animation:float 5s ease-in-out infinite alternate}
-@keyframes flow{to{background-position:100% 100%}}
-@keyframes spin3d{from{transform:perspective(500px) rotateY(-35deg) rotateX(12deg)}to{transform:perspective(500px) rotateY(35deg) rotateX(-8deg) translateY(-10px)}}
-@keyframes rise{from{opacity:0;transform:perspective(700px) rotateX(35deg) translateY(50px)}}
-@keyframes float{to{transform:translateY(-35px) rotate(25deg)}}
-@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-@keyframes in{from{opacity:0;transform:perspective(700px) rotateX(14deg) translateY(20px)}}
-@keyframes sheet{from{transform:translateY(100%)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+:root{--bg:#100b13;--panel:#1d1420;--panel2:#291a29;--gold:#ffc65c;--gold2:#f39b35;--red:#d83b5b;--pink:#ff7188;--text:#fff8f0;--muted:#c3b4c0;--line:#ffffff20;--green:#56d69a;--shadow:0 18px 48px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#54203966,transparent 34%),radial-gradient(ellipse at 100% 40%,#4b1b3866,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1080px;margin:auto;padding-bottom:105px}.hero{position:relative;overflow:hidden;padding:30px 20px 54px;background:linear-gradient(125deg,#641c3b,#b52d50 58%,#53182f);border-radius:0 0 34px 34px;box-shadow:0 22px 60px #0007}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff20;width:240px;height:240px;right:-90px;top:-120px}.hero:after{width:170px;height:170px;right:70px;top:-105px}.hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1000px;margin:auto}.brand{display:flex;align-items:center;gap:15px}.logo{width:68px;height:68px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#fff0b7,#ffb936);color:#79213b;font-weight:1000;font-size:37px;box-shadow:0 7px 0 #9a5a16,0 17px 25px #17051099,inset 0 2px 6px #fff;transform:perspective(400px) rotateY(-13deg) rotateX(8deg);animation:float 4s ease-in-out infinite}.brand h1{margin:0;font-size:clamp(21px,4vw,32px);letter-spacing:-.8px}.brand p{margin:4px 0 0;color:#ffe3d9}.hero-tag{padding:9px 14px;border:1px solid #ffffff45;border-radius:99px;background:#ffffff18;backdrop-filter:blur(10px);font-size:12px;font-weight:800;letter-spacing:.8px}.toolbar{position:sticky;top:0;z-index:5;padding:14px 16px 10px;background:#100b13df;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.toolbar-inner{max-width:1000px;margin:auto;display:flex;gap:12px;align-items:center}.search{flex:1;min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:15px;background:#ffffff0d;color:var(--text);outline:none}.search:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffc65c22}.chips{display:flex;gap:8px;overflow:auto;padding:12px 0 2px;max-width:1000px;margin:auto;scrollbar-width:none}.chip{white-space:nowrap;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:#ffffff0a;color:var(--muted);font-weight:700}.chip.active{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#371a16;border-color:transparent;box-shadow:0 5px 16px #f39b3533}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;padding:22px 18px 8px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:10px 14px}.food-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#2a1b2a,#19121d);box-shadow:0 12px 28px #0004;animation:rise .5s both;transition:transform .25s,border-color .25s}.food-card:active{transform:scale(.975)}.food-img{position:relative;height:145px;background:linear-gradient(135deg,#8c3b42,#e88d45);overflow:hidden}.food-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.food-card:hover .food-img img{transform:scale(1.06)}.food-img .fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:54px}.food-body{padding:12px}.food-title{font-weight:850;font-size:15px;min-height:42px}.food-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.price{font-size:18px;font-weight:900;color:var(--gold)}.vegmark{width:15px;height:15px;border:1.5px solid #4bd18b;display:inline-grid;place-items:center;border-radius:3px;margin-right:6px;vertical-align:-2px}.vegmark:after{content:"";width:6px;height:6px;background:#4bd18b;border-radius:50%}.nonveg{border-color:#ff6565}.nonveg:after{background:#ff6565}.qty{display:flex;align-items:center;gap:8px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff20;padding:3px}.qty button{width:29px;height:29px;border-radius:9px;background:linear-gradient(145deg,#ffcf6a,#ed9633);color:#391b12;font-weight:1000;font-size:18px}.qty b{min-width:14px;text-align:center}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:38px 10px}.notice{margin:12px 16px;padding:12px 14px;border:1px solid #ffffff22;border-radius:14px;background:#ffffff0d;color:var(--muted)}.bottom-nav{position:fixed;z-index:8;bottom:0;left:0;right:0;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;background:#17101ceF;border-top:1px solid var(--line);backdrop-filter:blur(20px)}.bottom-nav button{flex:1;max-width:220px;padding:11px 8px;border-radius:13px;background:transparent;color:var(--muted);font-weight:800}.bottom-nav button.active{background:#ffffff13;color:var(--gold)}.cartbar{position:fixed;z-index:7;bottom:76px;left:14px;right:14px;max-width:650px;margin:auto;padding:14px 17px;border-radius:17px;background:linear-gradient(110deg,#ffd16c,#f49a37);color:#35170f;font-weight:900;box-shadow:0 12px 35px #0008;display:flex;justify-content:space-between;align-items:center}.primary{padding:13px 17px;border-radius:13px;background:linear-gradient(120deg,#ffd16c,#f39b35);color:#35170f;font-weight:900;box-shadow:0 6px 18px #e88e3333}.secondary{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff0c;color:var(--text);font-weight:750}.danger{background:#7d243b;color:#fff}.panel{margin:14px;padding:17px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#2a1c2b,#19121d);box-shadow:var(--shadow)}.panel h2{margin:0 0 12px}.order-card{padding:15px 0;border-top:1px solid var(--line)}.order-card:first-of-type{border-top:0}.order-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.order-top h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:13px}.status{display:inline-block;padding:5px 9px;border-radius:99px;background:#ffffff13;color:var(--gold);font-size:12px;font-weight:850}.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.order-actions button{font-size:13px}.steps{display:flex;gap:5px;margin:12px 0}.steps span{flex:1;border-top:4px solid #ffffff20;padding-top:6px;color:var(--muted);font-size:10px}.steps span.done{border-color:var(--green);color:var(--text)}.field{width:100%;padding:14px 15px;margin:7px 0;border:1px solid #ffffff30;border-radius:13px;background:#130d17;color:#fff;outline:none}.modal{width:min(94vw,520px);max-height:88vh;overflow:auto;border:1px solid #ffffff25;border-radius:25px;padding:20px;background:linear-gradient(145deg,#2d1b2c,#150f19);color:var(--text);box-shadow:0 30px 90px #000b}.modal::backdrop{background:#050208c9;backdrop-filter:blur(7px)}.modal[open]{animation:pop .25s ease-out}.modal h2{margin:0 0 7px}.modal-actions{display:flex;gap:9px;margin-top:13px}.modal-actions>*{flex:1}.line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.err{color:#ff9eaa;font-size:13px;min-height:18px;margin:8px 0}.success{color:var(--green)}.login-screen{position:fixed;z-index:20;inset:0;display:grid;place-items:center;overflow:auto;padding:24px 16px;background:radial-gradient(circle at 20% 10%,#ffbd4433,transparent 25%),radial-gradient(circle at 90% 90%,#d83b5b55,transparent 35%),linear-gradient(145deg,#160b19,#53152e 55%,#190c1b)}.login-card{width:min(100%,410px);text-align:center;padding:26px 21px;border:1px solid #ffffff35;border-radius:30px;background:linear-gradient(145deg,#ffffff20,#ffffff08);backdrop-filter:blur(22px);box-shadow:0 28px 80px #0009;animation:rise .65s both}.login-card .logo{width:88px;height:88px;margin:0 auto 20px;font-size:47px;border-radius:27px}.login-card h2{margin:0;font-size:24px}.login-card p{color:#f3dce4;margin:6px 0 18px}.login-card .field{text-align:left;background:#fff;color:#251421;border:0}.login-card .primary{width:100%;margin-top:9px;padding:15px}.hidden{display:none!important}.kitchen-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px}.kitchen-tools input{padding:9px;border-radius:10px;background:#211724;color:#fff;border:1px solid var(--line)}.toast{position:fixed;z-index:30;top:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 17px;border-radius:14px;background:#fff2dc;color:#3b1b15;font-weight:800;box-shadow:var(--shadow)}.info-row{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}.info-row a{color:var(--gold)}@keyframes float{50%{transform:perspective(400px) rotateY(12deg) rotateX(-5deg) translateY(-7px)}}@keyframes rise{from{opacity:0;transform:translateY(18px) rotateX(5deg)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.97)}}@media(min-width:700px){.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:15px 20px}.food-img{height:180px}.food-body{padding:15px}.toolbar{padding-left:24px;padding-right:24px}.hero{padding:38px 30px 60px}}@media(max-width:380px){.hero-tag{display:none}.menu-grid{gap:9px;padding:9px}.food-img{height:118px}.food-body{padding:9px}.food-title{font-size:14px}.price{font-size:16px}.qty{gap:5px}.qty button{width:26px;height:27px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-<header><h1 id="title"></h1><p id="sub"></p></header>
-<div id="tools"><input id="search" type="search" placeholder="Parata, roll, biryani dhundein" aria-label="Menu search"><div id="chips"></div></div>
-<div id="ktools" hidden><button id="live" class="on">Live orders</button><button id="hist">Order history</button><input id="date" type="date" aria-label="History ki tareekh" hidden><button id="sound">🔔 Sound chalu karein</button><p id="summary"></p></div>
-<p id="msg" role="status"></p>
-<div id="orders"></div>
-<div id="menu"></div>
-<section id="info" hidden></section>
-</main>
-<nav id="nav" hidden></nav>
-<dialog id="login">
-<span class="food" style="top:6%;left:7%">🫓</span><span class="food" style="top:14%;right:8%;animation-delay:-2s">🌯</span><span class="food" style="bottom:8%;left:10%;animation-delay:-3s">🍛</span>
-<form id="lf"><div class="logo">R</div><h2>Rajuu Parata House</h2><p id="lstep">Login karke order karein</p>
-<div class="glass"><input id="uname" required maxlength="30" placeholder="Aapka naam" aria-label="Naam"><input id="uphone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile" aria-label="Mobile">
-<input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" aria-label="OTP" hidden><div id="captcha"></div>
-<button id="lbtn" class="primary">OTP bhejein</button><p id="lerr" role="alert"></p></div>
-<button id="again" type="button" hidden>Number badlein / dobara bhejein</button></form></dialog>
-<button id="bar" class="primary" hidden></button>
-<dialog id="sheet"><h2>Aapka order</h2><div id="lines"></div><button id="send" class="primary">Order bhejein</button><button id="close">Naya item jodein</button><button id="cancel" hidden>Edit cancel karein</button><p id="err" role="alert"></p></dialog>
+<div id="app" class="wrap">
+  <header class="hero"><div class="hero-inner"><div class="brand"><div class="logo">R</div><div><h1>Rajuu Parata House</h1><p id="heroSub">Fresh, hot & made with love</p></div></div><span class="hero-tag">✦ FRESH • TASTY • HOT ✦</span></div></header>
+  <section id="menuView">
+    <div class="toolbar"><div class="toolbar-inner"><input id="search" class="search" type="search" placeholder="Search parata, roll, biryani..." aria-label="Search menu"></div><div id="chips" class="chips"></div></div>
+    <div class="section-head"><div><h2>Our Menu</h2><p>Choose your favourites</p></div><span class="status">MADE FRESH</span></div>
+    <div id="menu" class="menu-grid"></div>
+  </section>
+  <section id="ordersView" class="hidden"><div class="section-head"><div><h2>Your Orders</h2><p>Track your food preparation</p></div></div><div id="orders" class="panel"></div></section>
+  <section id="infoView" class="hidden"><div class="section-head"><div><h2>About the House</h2><p>We are happy to serve you</p></div></div><div id="info" class="panel"></div></section>
+  <section id="kitchenView" class="hidden"><div class="section-head"><div><h2>Kitchen Dashboard</h2><p>Live incoming orders</p></div><span class="status">STAFF</span></div><div class="kitchen-tools"><button class="secondary" id="liveBtn">Live orders</button><button class="secondary" id="historyBtn">Order history</button><input id="historyDate" type="date" class="hidden" aria-label="History date"><button class="secondary" id="soundBtn">🔔 Enable sound</button></div><div id="summary" class="notice"></div><div id="kitchenOrders" class="panel"></div></section>
+</div>
+<nav id="nav" class="bottom-nav"><button class="active" data-tab="menu">🍽️ Menu</button><button data-tab="orders">🧾 Orders</button><button data-tab="info">ℹ️ Info</button></nav>
+<button id="cartBar" class="cartbar hidden"><span id="cartLabel">0 items</span><span>View cart →</span></button>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="loginScreen" class="login-screen hidden">
+  <form id="loginForm" class="login-card">
+    <div class="logo">R</div><h2>Welcome to Rajuu</h2><p>Sign in with your mobile number to place an order.</p>
+    <div id="phoneStep"><input id="customerName" class="field" maxlength="40" placeholder="Your name" autocomplete="name" required><input id="customerPhone" class="field" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required><div id="recaptcha-container"></div><button id="sendOtp" class="primary" type="submit">Send OTP</button></div>
+    <div id="otpStep" class="hidden"><input id="otpCode" class="field" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit OTP" required><button id="verifyOtp" class="primary" type="button">Verify & Login</button><button id="changeNumber" class="secondary" type="button" style="width:100%;margin-top:10px">Change number / resend OTP</button></div>
+    <p id="loginError" class="err" role="alert"></p>
+    <small style="color:#e7cbd8">By continuing, you agree to place orders using this number.</small>
+  </form>
+</div>
+<dialog id="cartDialog" class="modal"><h2>Your Cart</h2><p class="muted">Review your items before placing the order.</p><div id="cartLines"></div><div class="line"><b>Total</b><b id="cartTotal" class="price">₹0</b></div><p id="cartError" class="err"></p><div class="modal-actions"><button id="continueShopping" class="secondary">Add more</button><button id="placeOrder" class="primary">Place order</button></div></dialog>
+<dialog id="orderDialog" class="modal"><h2>Order details</h2><div id="orderDetailLines"></div><p id="orderDialogError" class="err"></p><div class="modal-actions"><button id="closeOrderDialog" class="secondary">Close</button><button id="saveEdit" class="primary hidden">Save changes</button></div></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-// ===== YAHAN BADLEIN =====
-const NAME='Rajuu Parata House';
-const DB='https://rajuu-parata-default-rtdb.asia-southeast1.firebasedatabase.app'; // Firebase Realtime Database URL
-const SHOP=3; // dukan number: order 0301, 0302...
-const INFO={address:'',timing:'',phone:'',whatsapp:'',instagram:'',facebook:'',upi:''}; // apni details bharein
-const FB={apiKey:'AIzaSyBZb0l3lbwiyIQFzHexIptGMI1Z7-9c3NA',authDomain:'rajuu-parata.firebaseapp.com',projectId:'rajuu-parata',appId:'1:164118252089:web:330d05912bee1d39b6dbe8'}; // OTP ke liye Firebase web config
-const MENU=[
- ['Aloo Parata',40],['Gobi Parata',50],['Paneer Parata',70],['Egg Parata',60],
- ['Veg Roll',50],['Egg Roll',60],['Chicken Roll',90],['Paneer Roll',80],
- ['Veg Biryani',100],['Egg Biryani',120],['Chicken Biryani',160]
+'use strict';
+// ===== STORE SETTINGS: update these details before launch =====
+const STORE = {
+  name: 'Rajuu Parata House',
+  databaseURL: 'https://rajuu-parata-default-rtdb.asia-southeast1.firebasedatabase.app',
+  shopCode: '03',
+  address: '',
+  hours: '',
+  phone: '',
+  whatsapp: '',
+  instagram: '',
+  upi: ''
+};
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBZb0l3lbwiyIQFzHexIptGMI1Z7-9c3NA',
+  authDomain: 'rajuu-parata.firebaseapp.com',
+  databaseURL: STORE.databaseURL,
+  projectId: 'rajuu-parata',
+  appId: '1:164118252089:web:330d05912bee1d39b6dbe8'
+};
+// Keep item order aligned with the image files in the GitHub repository.
+const MENU = [
+  {name:'Aloo Parata',price:40,category:'Parata',image:'aloo-parata.jpg',veg:true},
+  {name:'Gobi Parata',price:50,category:'Parata',image:'gobi-parata.jpg',veg:true},
+  {name:'Paneer Parata',price:70,category:'Parata',image:'paneer-parata.jpg',veg:true},
+  {name:'Egg Parata',price:60,category:'Parata',image:'egg-parata.jpg',veg:false},
+  {name:'Veg Roll',price:50,category:'Roll',image:'veg-roll.jpg',veg:true},
+  {name:'Egg Roll',price:60,category:'Roll',image:'egg-roll.jpg',veg:false},
+  {name:'Chicken Roll',price:90,category:'Roll',image:'chicken-roll.jpg',veg:false},
+  {name:'Paneer Roll',price:80,category:'Roll',image:'paneer-roll.jpg',veg:true},
+  {name:'Veg Biryani',price:100,category:'Biryani',image:'veg-biryani.jpg',veg:true},
+  {name:'Egg Biryani',price:120,category:'Biryani',image:'egg-biryani.jpg',veg:false},
+  {name:'Chicken Biryani',price:160,category:'Biryani',image:'chicken-biryani.jpg',veg:false}
 ];
-// =========================
-const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
-const kitchen=q.get('view')==='kitchen', table=Math.floor(Number(q.get('table')))||1;
-let mine=[],seen=null,cart={},cat='Sab',busy=false,editing=null,history=false,pending=null,audio;
-const opened=new Set(),EDIT_MS=60000;
-try{mine=JSON.parse(localStorage.getItem('mine'))||[]}catch(e){}
-const url=p=>DB.replace(/\/$/,'')+p;
-const local=()=>JSON.parse(localStorage.getItem('orders')||'{}');
-async function read(){
-  if(!DB)return local();
-  const r=await fetch(url('/orders.json'));if(!r.ok)throw 0;return await r.json()||{};
+// =============================================================
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const isKitchen = params.get('view') === 'kitchen';
+const tableNo = Math.max(1, Number(params.get('table')) || 1);
+const EDIT_WINDOW = 60000;
+let cart = {}, category = 'All', currentTab = 'menu', currentUser = null;
+let confirmation = null, recaptcha = null, auth = null, databaseEnabled = false;
+let editingOrder = null, kitchenHistory = false, knownOrders = new Map(), audioContext = null;
+let myOrderIds = [];
+try { currentUser = JSON.parse(localStorage.getItem('rph-user') || 'null'); } catch {}
+try { myOrderIds = JSON.parse(localStorage.getItem('rph-orders') || '[]'); } catch {}
+
+function money(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+function safeText(tag, value, parent, className){
+  const el = document.createElement(tag); el.textContent = value == null ? '' : String(value);
+  if(className) el.className = className; parent.appendChild(el); return el;
 }
-async function write(id,data){
-  if(!DB){const all=local();all[id]={...all[id],...data};localStorage.setItem('orders',JSON.stringify(all));return}
-  const r=await fetch(url('/orders/'+id+'.json'),{method:'PATCH',body:JSON.stringify(data)});if(!r.ok)throw 0;
+function toast(message){
+  $('toast').textContent = message; $('toast').classList.remove('hidden');
+  clearTimeout(toast.timer); toast.timer = setTimeout(()=>$('toast').classList.add('hidden'),3000);
 }
-function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
-const dayOf=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
-const clock=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-const qty=(l,i)=>((l||[]).find(x=>x.i===i)||{q:0}).q;
-async function nextNo(day){
-  let n;
-  if(!DB){n=(+localStorage.getItem('counter-'+day)||0)+1;localStorage.setItem('counter-'+day,n)}
-  else for(let t=0;t<15&&!n;t++){
-    const u=url('/counters/'+day+'.json'),r=await fetch(u,{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
-    if(!r.ok)throw 0;
-    const next=(await r.json()||0)+1;
-    const w=await fetch(u,{method:'PUT',headers:{'if-match':r.headers.get('ETag')},body:JSON.stringify(next)});
-    if(w.ok)n=next;else if(w.status!==412)throw 0;
-  }
-  if(!n)throw 0;
-  return String(SHOP).padStart(2,'0')+String(n).padStart(2,'0');
+function localDate(ms){ return new Date(ms).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); }
+function localTime(ms){ return new Date(ms).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+function selectedItems(){ return Object.entries(cart).filter(([,q])=>q>0).map(([i,q])=>({i:Number(i),q})); }
+function cartTotal(){ return selectedItems().reduce((sum,x)=>sum+MENU[x.i].price*x.q,0); }
+function updateCartBar(){
+  const count = selectedItems().reduce((s,x)=>s+x.q,0);
+  $('cartBar').classList.toggle('hidden',isKitchen || (!count && !editingOrder));
+  $('cartLabel').textContent = `${count} item${count===1?'':'s'} · ${money(cartTotal())}`;
 }
-function enableSound(){try{audio=audio||new AudioContext();audio.resume()}catch(e){}}
-function notify(text){
-  $('msg').textContent='🔔 '+text;navigator.vibrate&&navigator.vibrate([300,100,300]);
-  if(audio){const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=880;o.start();o.stop(audio.currentTime+.6)}
+function setQuantity(index, delta){
+  cart[index] = Math.max(0,Math.min(20,(cart[index]||0)+delta));
+  if(!cart[index]) delete cart[index];
+  renderMenu(); updateCartBar();
 }
-let user=null;try{user=JSON.parse(localStorage.getItem('user'))}catch(e){}
-const amount=o=>(o.items||[]).reduce((t,x)=>t+(MENU[x.i]?MENU[x.i][1]*x.q:0),0);
-function bill(o){
-  const items=(o.items||[]).filter(x=>MENU[x.i]),c=document.createElement('canvas');c.width=600;c.height=330+items.length*44;
-  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#111';let y=60;
-  const line=(a,b,size=24)=>{g.font=size+'px sans-serif';g.textAlign='left';g.fillText(a,30,y,b?400:540);if(b){g.textAlign='right';g.fillText(b,570,y)}y+=44};
-  line(NAME,'',34);line('Order bill #'+o.no+' · Table '+o.table);line(new Date(o.at).toLocaleString('en-IN'));
-  items.forEach(x=>line(x.q+' × '+MENU[x.i][0],'₹'+x.q*MENU[x.i][1]));
-  line('Total','₹'+amount(o),30);line(o.paid?'Payment: mila (dukan ne confirm kiya)':'Payment: baaki');
-  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='bill-'+o.no+'.png';a.click();
-}
-function show(tab){
-  document.body.dataset.tab=tab;$('tools').hidden=$('menu').hidden=tab!=='menu';$('orders').hidden=tab!=='orders';$('info').hidden=tab!=='info';
-  [...$('nav').children].forEach(b=>b.className=b.dataset.t===tab?'on':'');scrollTo(0,0);
-}
-function card(id,o){
-  const c=el('div','',$('orders'),'box');el('h3','Order #'+o.no+' · Table '+o.table,c);
-  let total=0;(o.items||[]).forEach(x=>{const m=MENU[x.i];if(!m)return;total+=m[1]*x.q;el('div',x.q+' × '+m[0],c)});
-  el('p','₹'+total+' · '+o.status+' · '+clock(o.at),c);
-  if(o.edits){
-    el('b','✏️ Order edit hua ('+o.edits.length+' baar)',c);
-    const d=el('details','',c);el('summary','View more',d);d.open=opened.has(id);
-    d.ontoggle=()=>d.open?opened.add(id):opened.delete(id);
-    o.edits.forEach(e=>{el('p',clock(e.at)+' par badlav:',d);MENU.forEach((m,i)=>{const a=qty(e.before,i),b=qty(e.after,i);if(a!==b)el('div',m[0]+': '+a+' → '+b,d)})});
-  }
-  const left=o.at+EDIT_MS-Date.now();
-  if(kitchen&&o.name)el('p',o.name+' · '+o.phone,c);
-  if(kitchen&&!history&&!o.paid){const b=el('button','Payment mila mark karein',c);b.onclick=async()=>{b.disabled=true;try{await write(id,{paid:true});refresh()}catch(e){b.disabled=false}}}
-  if(!kitchen){
-    const steps=el('div','',c,'steps'),at=['Naya','Ban raha hai','Served'].indexOf(o.status);
-    ['Order mila','Ban raha hai','Served'].forEach((t,i)=>el('span',t,steps,i<=at?'done':''));
-    el('b',o.paid?'✓ Payment confirm':'Payment baaki',c);el('br','',c);
-    el('button','Bill download',c).onclick=()=>bill(o);
-    if(INFO.upi&&!o.paid&&(left<=0||o.status!=='Naya')){const a=el('a','UPI se ₹'+amount(o)+' pay karein',c);a.href='upi://pay?pa='+INFO.upi+'&pn='+encodeURIComponent(NAME)+'&am='+amount(o)+'&cu=INR&tn=Order-'+o.no}
-  }
-  if(kitchen&&!history){
-    const next={Naya:'Ban raha hai','Ban raha hai':'Served'}[o.status];
-    if(o.status==='Naya'&&left>0)el('small','Customer 1 minute tak edit kar sakta hai. ',c);
-    if(next){const b=el('button',next+' mark karein',c,'primary');b.onclick=async()=>{b.disabled=true;try{await write(id,{status:next});refresh()}catch(e){b.disabled=false}}}
-  }
-  if(!kitchen&&o.status==='Naya'&&!o.paid&&left>0){
-    const b=el('button','',c,'primary');b.dataset.end=o.at+EDIT_MS;tick();
-    b.onclick=()=>{enableSound();editing={id,at:o.at};cart={};(o.items||[]).forEach(x=>cart[x.i]=x.q);redraw();openSheet()};
-  }
-}
-async function refresh(){
-  try{
-    const all=Object.entries(await read()).filter(x=>x[1]&&x[1].at);
-    const watch=all.filter(([id])=>kitchen||mine.includes(id)),now=new Map();
-    watch.forEach(([id,o])=>{
-      const state={status:o.status,edits:(o.edits||[]).length},old=seen&&seen.get(id);now.set(id,state);
-      if(!seen)return;
-      if(kitchen){if(!old)notify('Naya order #'+o.no+' · Table '+o.table);else if(state.edits>old.edits)notify('Order #'+o.no+' edit hua')}
-      else if(old&&old.status!==o.status)notify('Order #'+o.no+': '+o.status);
-    });
-    seen=now;
-    let list=watch.filter(([id,o])=>history?dayOf(o.at)===$('date').value:kitchen?o.status!=='Served'||!o.paid:true);
-    list.sort((a,b)=>history||!kitchen?b[1].at-a[1].at:a[1].at-b[1].at);
-    const sales=list.reduce((s,[,o])=>s+(o.status==='Served'?(o.items||[]).reduce((t,x)=>t+(MENU[x.i]?MENU[x.i][1]*x.q:0),0):0),0);
-    $('summary').textContent=history?list.length+' orders · Served bikri ₹'+sales:'';
-    $('orders').textContent='';list.forEach(([id,o])=>card(id,o));
-    if(!list.length)el('p','Koi order nahi.',$('orders'),'box');
-  }catch(e){$('msg').textContent='Connection nahi ho raha.'}
-}
-function redraw(){document.querySelectorAll('.ctl').forEach((b,i)=>control(i,b));totals()}
-function endEdit(){editing=null;cart={};$('sheet').close();redraw()}
-function openSheet(){
-  $('lines').textContent='';$('err').textContent='';
-  picked().forEach(x=>{
-    const l=el('div','',$('lines'),'line'),info=el('div','',l);
-    el('div',MENU[x.i][0],info);el('b','₹'+x.q*MENU[x.i][1],info);
-    const acts=el('div','',l,'acts');
-    [['−',x.q-1,'Kam karein'],[x.q],['+',x.q+1,'Jodein'],['Hatao',0,'Item hatayein']].forEach(([t,n,label])=>{
-      if(n===undefined){el('b',t,acts);return}
-      const b=el('button',t,acts);b.setAttribute('aria-label',label);
-      b.onclick=()=>{cart[x.i]=Math.max(0,Math.min(20,n));redraw();openSheet()};
-    });
-  });
-  if(!picked().length)el('p','Cart khali hai. Naya item jodein.',$('lines'));
-  el('h3','Total ₹'+totals()+' · Payment counter par',$('lines'));
-  $('send').textContent=editing?'Order update karein':'Order bhejein';$('cancel').hidden=!editing;
-  if(!$('sheet').open)$('sheet').showModal();
-}
-function tick(){
-  document.querySelectorAll('[data-end]').forEach(b=>{const s=Math.ceil((b.dataset.end-Date.now())/1000);b.textContent='Edit order ('+s+'s)';b.hidden=s<=0});
-  if(editing&&Date.now()-editing.at>=EDIT_MS){endEdit();$('msg').textContent='Edit ka 1 minute khatam ho gaya.'}
-}
-const picked=()=>Object.entries(cart).filter(x=>x[1]>0).map(([i,n])=>({i:+i,q:n}));
-function totals(){
-  const p=picked(),count=p.reduce((s,x)=>s+x.q,0),sum=p.reduce((s,x)=>s+x.q*MENU[x.i][1],0);
-  $('bar').hidden=!count&&!editing;$('bar').textContent=(editing?'✏️ Edit · ':'')+count+' item · ₹'+sum+'  |  Cart dekhein →';return sum;
-}
-function control(i,box){
-  box.textContent='';
-  const add=d=>{cart[i]=Math.max(0,Math.min(20,(cart[i]||0)+d));control(i,box);totals()};
-  if(!cart[i]){el('button','ADD +',box).onclick=()=>add(1);return}
-  const m=el('button','−',box);el('b',cart[i],box);const p=el('button','+',box);
-  m.setAttribute('aria-label','Kam karein');p.setAttribute('aria-label','Jodein');m.onclick=()=>add(-1);p.onclick=()=>add(1);
-}
-function filter(){
-  const s=$('search').value.toLowerCase();
-  document.querySelectorAll('.item').forEach(r=>r.hidden=!(r.dataset.n.toLowerCase().includes(s)&&(cat==='Sab'||r.dataset.n.endsWith(cat))));
-}
-$('title').textContent=NAME;$('sub').textContent=kitchen?'Kitchen orders':'Table '+table+' · Yahin se order karein';
-if(kitchen)$('tools').hidden=true;
-else{
-  ['Sab','Parata','Roll','Biryani'].forEach(c=>{const b=el('button',c,$('chips'),c===cat?'on':'');b.onclick=()=>{cat=c;[...$('chips').children].forEach(x=>x.className=x===b?'on':'');filter()}});
-  MENU.forEach(([n,price],i)=>{
-    const r=el('div','',$('menu'),'item');r.dataset.n=n;r.style.animationDelay=i*60+'ms';
-    const info=el('div','',r);el('span','',info,/Egg|Chicken/.test(n)?'mark non':'mark');el('h3',n,info);el('b','₹'+price,info);
-    const side=el('div','',r,'side'),th=el('div',n[0],side,'thumb'),img=el('img','',th);
-    img.alt=n;img.onerror=()=>img.remove();img.src=n.toLowerCase().replace(/ /g,'-')+'.jpg';
-    control(i,el('div','',side,'ctl'));
-  });
-  $('search').oninput=filter;
-  $('bar').onclick=openSheet;
-  $('close').onclick=()=>{$('sheet').close();show('menu')};
-  $('cancel').onclick=endEdit;
-  $('send').onclick=async()=>{
-    const items=picked();
-    if(!user||(FB.apiKey&&!user.verified)){$('sheet').close();$('login').show();return}
-    if(!items.length){$('err').textContent='Kam se kam 1 item chunein.';return}
-    if(busy)return;busy=true;$('send').disabled=true;enableSound();
-    try{
-      if(editing){
-        const id=editing.id,o=(await read())[id];
-        if(!o||o.status!=='Naya'||o.paid||Date.now()-o.at>=EDIT_MS){endEdit();$('msg').textContent='Ab edit nahi ho sakta.'}
-        else{
-          if(JSON.stringify(items.map(x=>[x.i,x.q]))!==JSON.stringify(o.items.map(x=>[x.i,x.q])))await write(id,{items,edits:[...(o.edits||[]),{at:Date.now(),before:o.items,after:items}]});
-          endEdit();$('msg').textContent='✓ Order #'+o.no+' update ho gaya.';
-        }
-      }else{
-        const day=dayOf(Date.now());
-        if(!pending||pending.day!==day)pending={day,no:await nextNo(day),id:Date.now()+'-'+Math.random().toString(36).slice(2,8)};
-        const {id,no}=pending;
-        await write(id,{no,table,items,name:user.name,phone:user.phone,status:'Naya',at:Date.now()});
-        pending=null;mine.push(id);try{localStorage.setItem('mine',JSON.stringify(mine))}catch(e){}
-        cart={};redraw();$('sheet').close();$('msg').textContent='✓ Order #'+no+' bhej diya!';
-      }
-      show('orders');refresh();
-    }catch(e){$('err').textContent='Order nahi gaya. Dobara try karein.'}
-    busy=false;$('send').disabled=false;
-  };
-}
-if(kitchen){
-  $('ktools').hidden=false;$('date').value=dayOf(Date.now());
-  const view=h=>{history=h;$('date').hidden=!h;$('hist').className=h?'on':'';$('live').className=h?'':'on';refresh()};
-  $('live').onclick=()=>view(false);$('hist').onclick=()=>view(true);$('date').onchange=refresh;
-  $('sound').onclick=()=>{enableSound();notify('Sound chalu hai');$('sound').textContent='🔔 Sound chalu'};
-}
-else{
-  $('nav').hidden=false;
-  [['menu','🍽️ Menu'],['orders','🧾 Orders'],['info','ℹ️ Dukan']].forEach(([t,l])=>{const b=el('button',l,$('nav'));b.dataset.t=t;b.onclick=()=>show(t)});
-  const box=el('div','',$('info'),'box');el('h2',NAME,box);
-  const add=(label,value,href)=>{if(!value)return;const p=el('p',label+': ',box);const a=el(href?'a':'span',value,p);if(href)a.href=href};
-  add('Pata',INFO.address);add('Timing',INFO.timing);add('Call',INFO.phone,'tel:'+INFO.phone);add('WhatsApp',INFO.whatsapp,'https://wa.me/91'+INFO.whatsapp);
-  add('Instagram',INFO.instagram,'https://instagram.com/'+INFO.instagram);add('Facebook',INFO.facebook,'https://facebook.com/'+INFO.facebook);
-  if(!box.querySelector('p'))el('p','Dukan ki details jald aayengi.',box);
-  if(user)el('button','Logout',box).onclick=()=>{localStorage.removeItem('user');localStorage.removeItem('mine');location.reload()};
-  show('menu');
-  let sdk,confirmation,captcha;
-  const load=src=>new Promise((ok,no)=>{const x=el('script','',document.head);x.onload=ok;x.onerror=no;x.src=src});
-  const done=verified=>{user={name:$('uname').value.trim(),phone:$('uphone').value,verified};localStorage.setItem('user',JSON.stringify(user));$('lbtn').textContent='✓ Swagat hai!';setTimeout(()=>location.reload(),900)};
-  $('again').onclick=()=>location.reload();
-  $('lf').onsubmit=async e=>{
-    e.preventDefault();if(!$('uname').value.trim())return;
-    if(!FB.apiKey){done(false);return}
-    const btn=$('lbtn'),label=btn.textContent;
-    btn.disabled=true;$('lerr').textContent='';btn.textContent='Ruko...';
-    try{
-      if(confirmation){await confirmation.confirm($('otp').value);done(true);return}
-      if(!sdk){
-        const base='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
-        await load(base+'app-compat.js');await load(base+'auth-compat.js');
-        firebase.initializeApp(FB);sdk=firebase.auth();
-      }
-      captcha=new firebase.auth.RecaptchaVerifier('captcha',{size:'compact'});
-      $('lstep').textContent='"I\'m not a robot" tick karein';
-      confirmation=await sdk.signInWithPhoneNumber('+91'+$('uphone').value,captcha);
-      $('captcha').hidden=true;$('otp').hidden=false;$('otp').required=true;$('uphone').readOnly=true;$('again').hidden=false;
-      $('lstep').textContent='6 digit OTP daalein';btn.textContent='OTP verify karein';btn.disabled=false;$('otp').focus();
-    }catch(x){
-      const why={'auth/billing-not-enabled':'Asli SMS ke liye Firebase Blaze plan chahiye.','auth/operation-not-allowed':'Firebase mein Phone sign-in aur India SMS region allow karein.','auth/unauthorized-domain':'Ye domain Firebase mein jodein.','auth/captcha-check-failed':'reCAPTCHA ya domain check fail hua.','auth/invalid-app-credential':'reCAPTCHA verify nahi hua. Dobara try karein.','auth/invalid-verification-code':'OTP galat hai.','auth/code-expired':'OTP purana ho gaya, dobara bhejein.','auth/too-many-requests':'Bahut koshish ho gayi, baad mein try karein.'};
-      $('lerr').textContent=(why[x.code]||'OTP nahi gaya. Internet check karein.')+' ['+(x.code||x.message||'network')+']';
-      if(!confirmation&&captcha){captcha.clear();captcha=null;$('captcha').textContent=''}
-      $('again').hidden=false;btn.textContent=label;btn.disabled=false;$('lerr').scrollIntoView({block:'center'});
+function renderMenu(){
+  const host=$('menu'); host.replaceChildren();
+  const term=$('search').value.trim().toLowerCase();
+  const items=MENU.map((m,i)=>({...m,index:i})).filter(m=>(category==='All'||m.category===category)&&m.name.toLowerCase().includes(term));
+  if(!items.length){safeText('div','No matching dishes found.',host,'empty');return;}
+  items.forEach((m,position)=>{
+    const card=safeText('article','',host,'food-card');card.style.animationDelay=(position*45)+'ms';
+    const imageBox=safeText('div','',card,'food-img');
+    safeText('div','🍽️',imageBox,'fallback');
+    const img=document.createElement('img');img.src=m.image;img.alt=m.name;img.loading='lazy';
+    img.onerror=()=>img.remove();imageBox.appendChild(img);
+    const body=safeText('div','',card,'food-body');
+    const title=safeText('div','',body,'food-title');
+    const mark=safeText('span','',title,'vegmark'+(m.veg?'':' nonveg'));title.append(m.name);
+    const meta=safeText('div','',body,'food-meta');safeText('b',money(m.price),meta,'price');
+    const qty=safeText('div','',meta,'qty');
+    const current=cart[m.index]||0;
+    if(current){
+      const minus=safeText('button','−',qty);minus.setAttribute('aria-label','Remove one '+m.name);minus.onclick=()=>setQuantity(m.index,-1);
+      safeText('b',current,qty);
+      const plus=safeText('button','+',qty);plus.setAttribute('aria-label','Add one '+m.name);plus.onclick=()=>setQuantity(m.index,1);
+    }else{
+      const add=safeText('button','ADD +',qty);add.style.cssText='padding:7px 12px;border-radius:9px;background:linear-gradient(120deg,#ffd16c,#f39b35);color:#35170f;font-weight:900';add.onclick=()=>setQuantity(m.index,1);
     }
-  };
-  if(!user||(FB.apiKey&&!user.verified))$('login').show();
+  });
 }
-setInterval(tick,1000);
-refresh();setInterval(refresh,4000);
-</script>
-</body>
-                                                              </html>hrow 0;return await r.json()||{};
+function renderChips(){
+  const host=$('chips');host.replaceChildren();
+  ['All','Parata','Roll','Biryani'].forEach(c=>{
+    const b=safeText('button',c,host,'chip'+(category===c?' active':''));
+    b.onclick=()=>{category=c;renderChips();renderMenu();};
+  });
 }
-async function write(id,data){
-  if(!DB){const all=local();all[id]={...all[id],...data};localStorage.setItem('orders',JSON.stringify(all));return}
-  const r=await fetch(url('/orders/'+id+'.json'),{method:'PATCH',body:JSON.stringify(data)});if(!r.ok)throw 0;
+function showTab(tab){
+  currentTab=tab;
+  ['menu','orders','info'].forEach(t=>$(t+'View').classList.toggle('hidden',t!==tab));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('nav').classList.toggle('hidden',isKitchen);
+  $('cartBar').classList.toggle('hidden',isKitchen || tab!=='menu' || (!selectedItems().length&&!editingOrder));
+  if(tab==='orders')refreshOrders();
+  if(tab==='info')renderInfo();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
-const dayOf=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
-const clock=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-const qty=(l,i)=>((l||[]).find(x=>x.i===i)||{q:0}).q;
-async function nextNo(day){
-  let n;
-  if(!DB){n=(+localStorage.getItem('counter-'+day)||0)+1;localStorage.setItem('counter-'+day,n)}
-  else for(let t=0;t<15&&!n;t++){
-    const u=url('/counters/'+day+'.json'),r=await fetch(u,{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
-    if(!r.ok)throw 0;
-    const next=(await r.json()||0)+1;
-    const w=await fetch(u,{method:'PUT',headers:{'if-match':r.headers.get('ETag')},body:JSON.stringify(next)});
-    if(w.ok)n=next;else if(w.status!==412)throw 0;
-  }
-  if(!n)throw 0;
-  return String(SHOP).padStart(2,'0')+String(n).padStart(2,'0');
+function renderInfo(){
+  const host=$('info');host.replaceChildren();safeText('h2',STORE.name,host);
+  const rows=[['Address',STORE.address],['Opening hours',STORE.hours],['Phone',STORE.phone],['WhatsApp',STORE.whatsapp],['Instagram',STORE.instagram]];
+  let count=0;
+  rows.forEach(([label,value])=>{if(!value)return;count++;const row=safeText('div','',host,'info-row');safeText('b',label+': ',row);let a;
+    if(label==='Phone'||label==='WhatsApp'){a=document.createElement('a');a.href=label==='Phone'?'tel:'+value:'https://wa.me/91'+value;}
+    else if(label==='Instagram'){a=document.createElement('a');a.href='https://instagram.com/'+value.replace(/^@/,'');}
+    else {a=document.createElement('span');}
+    a.textContent=value;if(a.tagName==='A')a.target='_blank';row.appendChild(a);
+  });
+  if(!count)safeText('p','Store address, hours and contact details will be added soon.',host,'muted');
+  if(currentUser){const b=safeText('button','Log out',host,'secondary');b.style.marginTop='15px';b.onclick=async()=>{try{if(auth)await auth.signOut();}catch{}localStorage.removeItem('rph-user');localStorage.removeItem('rph-orders');location.reload();};}
 }
-function enableSound(){try{audio=audio||new AudioContext();audio.resume()}catch(e){}}
-function notify(text){
-  $('msg').textContent='🔔 '+text;navigator.vibrate&&navigator.vibrate([300,100,300]);
-  if(audio){const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=880;o.start();o.stop(audio.currentTime+.6)}
+function openCart(){
+  if(!selectedItems().length){toast('Please add at least one item.');return;}
+  renderCartLines();$('cartDialog').showModal();
 }
-let user=null;try{user=JSON.parse(localStorage.getItem('user'))}catch(e){}
-const amount=o=>(o.items||[]).reduce((t,x)=>t+(MENU[x.i]?MENU[x.i][1]*x.q:0),0);
-function bill(o){
-  const items=(o.items||[]).filter(x=>MENU[x.i]),c=document.createElement('canvas');c.width=600;c.height=330+items.length*44;
-  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#111';let y=60;
-  const line=(a,b,size=24)=>{g.font=size+'px sans-serif';g.textAlign='left';g.fillText(a,30,y,b?400:540);if(b){g.textAlign='right';g.fillText(b,570,y)}y+=44};
-  line(NAME,'',34);line('Order bill #'+o.no+' · Table '+o.table);line(new Date(o.at).toLocaleString('en-IN'));
-  items.forEach(x=>line(x.q+' × '+MENU[x.i][0],'₹'+x.q*MENU[x.i][1]));
-  line('Total','₹'+amount(o),30);line(o.paid?'Payment: mila (dukan ne confirm kiya)':'Payment: baaki');
-  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='bill-'+o.no+'.png';a.click();
+function renderCartLines(){
+  const host=$('cartLines');host.replaceChildren();
+  selectedItems().forEach(x=>{
+    const row=safeText('div','',host,'line'),left=safeText('div','',row);
+    safeText('b',MENU[x.i].name,left);safeText('div',`${x.q} × ${money(MENU[x.i].price)}`,left,'muted');
+    safeText('b',money(x.q*MENU[x.i].price),row);
+    const controls=safeText('div','',host,'line');
+    const minus=safeText('button','−',controls,'secondary');minus.onclick=()=>{setQuantity(x.i,-1);renderCartLines();};
+    safeText('span',String(x.q),controls);
+    const plus=safeText('button','+',controls,'secondary');plus.onclick=()=>{setQuantity(x.i,1);renderCartLines();};
+  });
+  $('cartTotal').textContent=money(cartTotal());
+  $('placeOrder').textContent=editingOrder?'Save order changes':'Place order';
 }
-function show(tab){
-  document.body.dataset.tab=tab;$('tools').hidden=$('menu').hidden=tab!=='menu';$('orders').hidden=tab!=='orders';$('info').hidden=tab!=='info';
-  [...$('nav').children].forEach(b=>b.className=b.dataset.t===tab?'on':'');scrollTo(0,0);
+function showLogin(){
+  $('loginScreen').classList.remove('hidden');
+  $('customerName').value=currentUser?.name||'';
+  $('customerPhone').value=currentUser?.phone||'';
 }
-function card(id,o){
-  const c=el('div','',$('orders'),'box');el('h3','Order #'+o.no+' · Table '+o.table,c);
-  let total=0;(o.items||[]).forEach(x=>{const m=MENU[x.i];if(!m)return;total+=m[1]*x.q;el('div',x.q+' × '+m[0],c)});
-  el('p','₹'+total+' · '+o.status+' · '+clock(o.at),c);
-  if(o.edits){
-    el('b','✏️ Order edit hua ('+o.edits.length+' baar)',c);
-    const d=el('details','',c);el('summary','View more',d);d.open=opened.has(id);
-    d.ontoggle=()=>d.open?opened.add(id):opened.delete(id);
-    o.edits.forEach(e=>{el('p',clock(e.at)+' par badlav:',d);MENU.forEach((m,i)=>{const a=qty(e.before,i),b=qty(e.after,i);if(a!==b)el('div',m[0]+': '+a+' → '+b,d)})});
-  }
-  const left=o.at+EDIT_MS-Date.now();
-  if(kitchen&&o.name)el('p',o.name+' · '+o.phone,c);
-  if(kitchen&&!history&&!o.paid){const b=el('button','Payment mila mark karein',c);b.onclick=async()=>{b.disabled=true;try{await write(id,{paid:true});refresh()}catch(e){b.disabled=false}}}
-  if(!kitchen){
-    const steps=el('div','',c,'steps'),at=['Naya','Ban raha hai','Served'].indexOf(o.status);
-    ['Order mila','Ban raha hai','Served'].forEach((t,i)=>el('span',t,steps,i<=at?'done':''));
-    el('b',o.paid?'✓ Payment confirm':'Payment baaki',c);el('br','',c);
-    el('button','Bill download',c).onclick=()=>bill(o);
-    if(INFO.upi&&!o.paid&&(left<=0||o.status!=='Naya')){const a=el('a','UPI se ₹'+amount(o)+' pay karein',c);a.href='upi://pay?pa='+INFO.upi+'&pn='+encodeURIComponent(NAME)+'&am='+amount(o)+'&cu=INR&tn=Order-'+o.no}
-  }
-  if(kitchen&&!history){
-    const next={Naya:'Ban raha hai','Ban raha hai':'Served'}[o.status];
-    if(o.status==='Naya'&&left>0)el('small','Customer 1 minute tak edit kar sakta hai. ',c);
-    if(next){const b=el('button',next+' mark karein',c,'primary');b.onclick=async()=>{b.disabled=true;try{await write(id,{status:next});refresh()}catch(e){b.disabled=false}}}
-  }
-  if(!kitchen&&o.status==='Naya'&&!o.paid&&left>0){
-    const b=el('button','',c,'primary');b.dataset.end=o.at+EDIT_MS;tick();
-    b.onclick=()=>{enableSound();editing={id,at:o.at};cart={};(o.items||[]).forEach(x=>cart[x.i]=x.q);redraw();openSheet()};
-  }
+function hideLogin(){ $('loginScreen').classList.add('hidden'); }
+function firebaseReady(){
+  if(!FIREBASE_CONFIG.apiKey || !window.firebase)throw new Error('Firebase configuration or SDK is missing.');
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  auth=firebase.auth();databaseEnabled=true;
 }
-async function refresh(){
+async function startPhoneLogin(){
+  const name=$('customerName').value.trim(),phone=$('customerPhone').value.trim();
+  if(!name){$('loginError').textContent='Please enter your name.';return;}
+  if(!/^[0-9]{10}$/.test(phone)){$('loginError').textContent='Enter a valid 10-digit mobile number.';return;}
+  $('sendOtp').disabled=true;$('sendOtp').textContent='Sending OTP...';$('loginError').textContent='';
   try{
-    const all=Object.entries(await read()).filter(x=>x[1]&&x[1].at);
-    const watch=all.filter(([id])=>kitchen||mine.includes(id)),now=new Map();
-    watch.forEach(([id,o])=>{
-      const state={status:o.status,edits:(o.edits||[]).length},old=seen&&seen.get(id);now.set(id,state);
-      if(!seen)return;
-      if(kitchen){if(!old)notify('Naya order #'+o.no+' · Table '+o.table);else if(state.edits>old.edits)notify('Order #'+o.no+' edit hua')}
-      else if(old&&old.status!==o.status)notify('Order #'+o.no+': '+o.status);
-    });
-    seen=now;
-    let list=watch.filter(([id,o])=>history?dayOf(o.at)===$('date').value:kitchen?o.status!=='Served'||!o.paid:true);
-    list.sort((a,b)=>history||!kitchen?b[1].at-a[1].at:a[1].at-b[1].at);
-    const sales=list.reduce((s,[,o])=>s+(o.status==='Served'?(o.items||[]).reduce((t,x)=>t+(MENU[x.i]?MENU[x.i][1]*x.q:0),0):0),0);
-    $('summary').textContent=history?list.length+' orders · Served bikri ₹'+sales:'';
-    $('orders').textContent='';list.forEach(([id,o])=>card(id,o));
-    if(!list.length)el('p','Koi order nahi.',$('orders'),'box');
-  }catch(e){$('msg').textContent='Connection nahi ho raha.'}
-}
-function redraw(){document.querySelectorAll('.ctl').forEach((b,i)=>control(i,b));totals()}
-function endEdit(){editing=null;cart={};$('sheet').close();redraw()}
-function openSheet(){
-  $('lines').textContent='';$('err').textContent='';
-  picked().forEach(x=>{
-    const l=el('div','',$('lines'),'line'),info=el('div','',l);
-    el('div',MENU[x.i][0],info);el('b','₹'+x.q*MENU[x.i][1],info);
-    const acts=el('div','',l,'acts');
-    [['−',x.q-1,'Kam karein'],[x.q],['+',x.q+1,'Jodein'],['Hatao',0,'Item hatayein']].forEach(([t,n,label])=>{
-      if(n===undefined){el('b',t,acts);return}
-      const b=el('button',t,acts);b.setAttribute('aria-label',label);
-      b.onclick=()=>{cart[x.i]=Math.max(0,Math.min(20,n));redraw();openSheet()};
-    });
-  });
-  if(!picked().length)el('p','Cart khali hai. Naya item jodein.',$('lines'));
-  el('h3','Total ₹'+totals()+' · Payment counter par',$('lines'));
-  $('send').textContent=editing?'Order update karein':'Order bhejein';$('cancel').hidden=!editing;
-  if(!$('sheet').open)$('sheet').showModal();
-}
-function tick(){
-  document.querySelectorAll('[data-end]').forEach(b=>{const s=Math.ceil((b.dataset.end-Date.now())/1000);b.textContent='Edit order ('+s+'s)';b.hidden=s<=0});
-  if(editing&&Date.now()-editing.at>=EDIT_MS){endEdit();$('msg').textContent='Edit ka 1 minute khatam ho gaya.'}
-}
-const picked=()=>Object.entries(cart).filter(x=>x[1]>0).map(([i,n])=>({i:+i,q:n}));
-function totals(){
-  const p=picked(),count=p.reduce((s,x)=>s+x.q,0),sum=p.reduce((s,x)=>s+x.q*MENU[x.i][1],0);
-  $('bar').hidden=!count&&!editing;$('bar').textContent=(editing?'✏️ Edit · ':'')+count+' item · ₹'+sum+'  |  Cart dekhein →';return sum;
-}
-function control(i,box){
-  box.textContent='';
-  const add=d=>{cart[i]=Math.max(0,Math.min(20,(cart[i]||0)+d));control(i,box);totals()};
-  if(!cart[i]){el('button','ADD +',box).onclick=()=>add(1);return}
-  const m=el('button','−',box);el('b',cart[i],box);const p=el('button','+',box);
-  m.setAttribute('aria-label','Kam karein');p.setAttribute('aria-label','Jodein');m.onclick=()=>add(-1);p.onclick=()=>add(1);
-}
-function filter(){
-  const s=$('search').value.toLowerCase();
-  document.querySelectorAll('.item').forEach(r=>r.hidden=!(r.dataset.n.toLowerCase().includes(s)&&(cat==='Sab'||r.dataset.n.endsWith(cat))));
-}
-$('title').textContent=NAME;$('sub').textContent=kitchen?'Kitchen orders':'Table '+table+' · Yahin se order karein';
-if(kitchen)$('tools').hidden=true;
-else{
-  ['Sab','Parata','Roll','Biryani'].forEach(c=>{const b=el('button',c,$('chips'),c===cat?'on':'');b.onclick=()=>{cat=c;[...$('chips').children].forEach(x=>x.className=x===b?'on':'');filter()}});
-  MENU.forEach(([n,price],i)=>{
-    const r=el('div','',$('menu'),'item');r.dataset.n=n;r.style.animationDelay=i*60+'ms';
-    const info=el('div','',r);el('span','',info,/Egg|Chicken/.test(n)?'mark non':'mark');el('h3',n,info);el('b','₹'+price,info);
-    const side=el('div','',r,'side'),th=el('div',n[0],side,'thumb'),img=el('img','',th);
-    img.alt=n;img.onerror=()=>img.remove();img.src=n.toLowerCase().replace(/ /g,'-')+'.jpg';
-    control(i,el('div','',side,'ctl'));
-  });
-  $('search').oninput=filter;
-  $('bar').onclick=openSheet;
-  $('close').onclick=()=>{$('sheet').close();show('menu')};
-  $('cancel').onclick=endEdit;
-  $('send').onclick=async()=>{
-    const items=picked();
-    if(!user||(FB.apiKey&&!user.verified)){$('sheet').close();$('login').show();return}
-    if(!items.length){$('err').textContent='Kam se kam 1 item chunein.';return}
-    if(busy)return;busy=true;$('send').disabled=true;enableSound();
-    try{
-      if(editing){
-        const id=editing.id,o=(await read())[id];
-        if(!o||o.status!=='Naya'||o.paid||Date.now()-o.at>=EDIT_MS){endEdit();$('msg').textContent='Ab edit nahi ho sakta.'}
-        else{
-          if(JSON.stringify(items.map(x=>[x.i,x.q]))!==JSON.stringify(o.items.map(x=>[x.i,x.q])))await write(id,{items,edits:[...(o.edits||[]),{at:Date.now(),before:o.items,after:items}]});
-          endEdit();$('msg').textContent='✓ Order #'+o.no+' update ho gaya.';
-        }
-      }else{
-        const day=dayOf(Date.now());
-        if(!pending||pending.day!==day)pending={day,no:await nextNo(day),id:Date.now()+'-'+Math.random().toString(36).slice(2,8)};
-        const {id,no}=pending;
-        await write(id,{no,table,items,name:user.name,phone:user.phone,status:'Naya',at:Date.now()});
-        pending=null;mine.push(id);try{localStorage.setItem('mine',JSON.stringify(mine))}catch(e){}
-        cart={};redraw();$('sheet').close();$('msg').textContent='✓ Order #'+no+' bhej diya!';
-      }
-      show('orders');refresh();
-    }catch(e){$('err').textContent='Order nahi gaya. Dobara try karein.'}
-    busy=false;$('send').disabled=false;
-  };
-}
-if(kitchen){
-  $('ktools').hidden=false;$('date').value=dayOf(Date.now());
-  const view=h=>{history=h;$('date').hidden=!h;$('hist').className=h?'on':'';$('live').className=h?'':'on';refresh()};
-  $('live').onclick=()=>view(false);$('hist').onclick=()=>view(true);$('date').onchange=refresh;
-  $('sound').onclick=()=>{enableSound();notify('Sound chalu hai');$('sound').textContent='🔔 Sound chalu'};
-}
-else{
-  $('nav').hidden=false;
-  [['menu','🍽️ Menu'],['orders','🧾 Orders'],['info','ℹ️ Dukan']].forEach(([t,l])=>{const b=el('button',l,$('nav'));b.dataset.t=t;b.onclick=()=>show(t)});
-  const box=el('div','',$('info'),'box');el('h2',NAME,box);
-  const add=(label,value,href)=>{if(!value)return;const p=el('p',label+': ',box);const a=el(href?'a':'span',value,p);if(href)a.href=href};
-  add('Pata',INFO.address);add('Timing',INFO.timing);add('Call',INFO.phone,'tel:'+INFO.phone);add('WhatsApp',INFO.whatsapp,'https://wa.me/91'+INFO.whatsapp);
-  add('Instagram',INFO.instagram,'https://instagram.com/'+INFO.instagram);add('Facebook',INFO.facebook,'https://facebook.com/'+INFO.facebook);
-  if(!box.querySelector('p'))el('p','Dukan ki details jald aayengi.',box);
-  if(user)el('button','Logout',box).onclick=()=>{localStorage.removeItem('user');localStorage.removeItem('mine');location.reload()};
-  show('menu');
-  let sdk,confirmation,captcha;
-  const load=src=>new Promise((ok,no)=>{const x=el('script','',document.head);x.onload=ok;x.onerror=no;x.src=src});
-  const done=verified=>{user={name:$('uname').value.trim(),phone:$('uphone').value,verified};localStorage.setItem('user',JSON.stringify(user));$('lbtn').textContent='✓ Swagat hai!';setTimeout(()=>location.reload(),900)};
-  $('again').onclick=()=>location.reload();
-  $('lf').onsubmit=async e=>{
-    e.preventDefault();if(!$('uname').value.trim())return;
-    if(!FB.apiKey){done(false);return}
-    const btn=$('lbtn'),label=btn.textContent;
-    btn.disabled=true;$('lerr').textContent='';btn.textContent='Ruko...';
-    try{
-      if(confirmation){await confirmation.confirm($('otp').value);done(true);return}
-      if(!sdk){
-        const base='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
-        await load(base+'app-compat.js');await load(base+'auth-compat.js');
-        firebase.initializeApp(FB);sdk=firebase.auth();
-      }
-      captcha=new firebase.auth.RecaptchaVerifier('captcha',{size:'compact'});
-      $('lstep').textContent='"I\'m not a robot" tick karein';
-      confirmation=await sdk.signInWithPhoneNumber('+91'+$('uphone').value,captcha);
-      $('captcha').hidden=true;$('otp').hidden=false;$('otp').required=true;$('uphone').readOnly=true;$('again').hidden=false;
-      $('lstep').textContent='6 digit OTP daalein';btn.textContent='OTP verify karein';btn.disabled=false;$('otp').focus();
-    }catch(x){
-      const why={'auth/billing-not-enabled':'Asli SMS ke liye Firebase Blaze plan chahiye.','auth/operation-not-allowed':'Firebase mein Phone sign-in aur India SMS region allow karein.','auth/unauthorized-domain':'Ye domain Firebase mein jodein.','auth/captcha-check-failed':'reCAPTCHA ya domain check fail hua.','auth/invalid-app-credential':'reCAPTCHA verify nahi hua. Dobara try karein.','auth/invalid-verification-code':'OTP galat hai.','auth/code-expired':'OTP purana ho gaya, dobara bhejein.','auth/too-many-requests':'Bahut koshish ho gayi, baad mein try karein.'};
-      $('lerr').textContent=(why[x.code]||'OTP nahi gaya. Internet check karein.')+' ['+(x.code||x.message||'network')+']';
-      if(!confirmation&&captcha){captcha.clear();captcha=null;$('captcha').textContent=''}
-      $('again').hidden=false;btn.textContent=label;btn.disabled=false;$('lerr').scrollIntoView({block:'center'});
+    firebaseReady();
+    if(!recaptcha){
+      recaptcha=new firebase.auth.RecaptchaVerifier('sendOtp',{size:'invisible',callback:()=>{}});
+      await recaptcha.render();
     }
-  };
-  if(!user||(FB.apiKey&&!user.verified))$('login').show();
+    confirmation=await auth.signInWithPhoneNumber('+91'+phone,recaptcha);
+    $('phoneStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
+    $('otpCode').focus();$('loginError').textContent='OTP sent. Check your SMS.';
+    $('loginError').classList.add('success');
+  }catch(error){
+    $('loginError').classList.remove('success');
+    const messages={
+      'auth/operation-not-allowed':'Enable Phone sign-in in Firebase Authentication.',
+      'auth/billing-not-enabled':'Firebase SMS billing is not enabled. Check your Firebase plan.',
+      'auth/unauthorized-domain':'Add this website hostname in Firebase Authorized domains.',
+      'auth/invalid-phone-number':'The mobile number is invalid.',
+      'auth/too-many-requests':'Too many attempts. Please wait and try again.',
+      'auth/captcha-check-failed':'Invisible verification failed. Please retry.',
+      'auth/invalid-app-credential':'Firebase could not verify this app. Check domain and reCAPTCHA settings.'
+    };
+    $('loginError').textContent=(messages[error.code]||'Could not send OTP. '+(error.code||error.message||'Try again.'));
+    if(recaptcha){try{recaptcha.clear();}catch{}recaptcha=null;}
+  }finally{$('sendOtp').disabled=false;$('sendOtp').textContent='Send OTP';}
 }
-setInterval(tick,1000);
-refresh();setInterval(refresh,4000);
+async function verifyPhoneOtp(){
+  const code=$('otpCode').value.trim();
+  if(!/^[0-9]{6}$/.test(code)){$('loginError').textContent='Enter the 6-digit OTP.';return;}
+  $('verifyOtp').disabled=true;$('verifyOtp').textContent='Verifying...';$('loginError').textContent='';
+  try{
+    const result=await confirmation.confirm(code);
+    const profile={name:$('customerName').value.trim(),phone:$('customerPhone').value.trim(),uid:result.user.uid,verified:true};
+    localStorage.setItem('rph-user',JSON.stringify(profile));currentUser=profile;
+    hideLogin();toast('Welcome, '+profile.name+'!');updateCartBar();
+    if(selectedItems().length)openCart();
+  }catch(error){
+    $('loginError').textContent=error.code==='auth/invalid-verification-code'?'Incorrect OTP. Please check and try again.':'OTP verification failed: '+(error.code||error.message);
+  }finally{$('verifyOtp').disabled=false;$('verifyOtp').textContent='Verify & Login';}
+}
+function resetOtpForm(){
+  confirmation=null;$('phoneStep').classList.remove('hidden');$('otpStep').classList.add('hidden');
+  $('otpCode').value='';$('loginError').textContent='';$('loginError').classList.remove('success');
+  if(recaptcha){try{recaptcha.clear();}catch{}recaptcha=null;}
+}
+function dbUrl(path){return STORE.databaseURL.replace(/\/$/,'')+path;}
+async function dbGet(path){
+  const token=auth?.currentUser?await auth.currentUser.getIdToken():null;
+  const r=await fetch(dbUrl(path+'.json')+(token?'?auth='+encodeURIComponent(token):''),{cache:'no-store'});
+  if(!r.ok)throw new Error('Database read failed ('+r.status+').');return r.json();
+}
+async function dbPatch(path,data){
+  const token=auth?.currentUser?await auth.currentUser.getIdToken():null;
+  const r=await fetch(dbUrl(path+'.json')+(token?'?auth='+encodeURIComponent(token):''),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error('Database write failed ('+r.status+').');return r.json();
+}
+async function nextOrderNumber(){
+  const date=localDate(Date.now()),path='/counters/'+date;
+  for(let attempt=0;attempt<12;attempt++){
+    const token=auth?.currentUser?await auth.currentUser.getIdToken():null;
+    const response=await fetch(dbUrl(path+'.json')+(token?'?auth='+encodeURIComponent(token):''),{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
+    if(!response.ok)throw new Error('Could not read order counter.');
+    const current=await response.json(),etag=response.headers.get('ETag');
+    const next=(Number(current)||0)+1;
+    const put=await fetch(dbUrl(path+'.json')+(token?'?auth='+encodeURIComponent(token):''),{method:'PUT',headers:{'Content-Type':'application/json','if-match':etag},body:JSON.stringify(next)});
+    if(put.ok)return STORE.shopCode+String(next).padStart(2,'0');
+    if(put.status!==412)throw new Error('Could not create order number.');
+  }
+  throw new Error('Please try placing the order again.');
+}
+async function placeOrEditOrder(){
+  const items=selectedItems();
+  if(!currentUser){$('cartDialog').close();showLogin();return;}
+  if(!items.length){$('cartError').textContent='Your cart is empty.';return;}
+  $('placeOrder').disabled=true;$('cartError').textContent='';
+  try{
+    if(editingOrder){
+      const all=await dbGet('/orders'),old=all?.[editingOrder.id];
+      if(!old||old.status!=='New'||old.paid||Date.now()-old.at>EDIT_WINDOW)throw new Error('This order can no longer be edited.');
+      const edits=[...(old.edits||[]),{at:Date.now(),before:old.items||[],after:items}];
+      await dbPatch('/orders/'+editingOrder.id,{items,edits});
+      editingOrder=null;cart={};$('cartDialog').close();toast('Order updated successfully.');showTab('orders');
+    }else{
+      const no=await nextOrderNumber();
+      const id=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+      const order={no,table:tableNo,items,name:currentUser.name,phone:currentUser.phone,uid:currentUser.uid,status:'New',paid:false,at:Date.now()};
+      await dbPatch('/orders/'+id,order);
+      myOrderIds.push(id);localStorage.setItem('rph-orders',JSON.stringify([...new Set(myOrderIds)]));
+      cart={};$('cartDialog').close();toast('Order #'+no+' sent to kitchen!');updateCartBar();showTab('orders');
+    }
+  }catch(error){$('cartError').textContent=error.message||'Order could not be sent. Check your internet and try again.';}
+  finally{$('placeOrder').disabled=false;}
+}
+function orderAmount(o){return (o.items||[]).reduce((sum,x)=>sum+(MENU[x.i]?MENU[x.i].price*x.q:0),0);}
+function makeOrderCard(id,o,host,kitchen=false){
+  const card=safeText('article','',host,'order-card');
+  const top=safeText('div','',card,'order-top'),heading=safeText('div','',top);
+  safeText('h3','Order #'+(o.no||'—')+' · Table '+(o.table||1),heading);
+  safeText('div',localTime(o.at)+' · '+(o.name||'Customer'),heading,'muted');
+  safeText('span',o.status||'New',top,'status');
+  (o.items||[]).forEach(x=>{if(!MENU[x.i])return;const row=safeText('div','',card,'line');safeText('span',x.q+' × '+MENU[x.i].name,row);safeText('b',money(x.q*MENU[x.i].price),row);});
+  const total=safeText('div','',card,'line');safeText('b','Total',total);safeText('b',money(orderAmount(o)),total);
+  if(o.edits?.length){const details=document.createElement('details');const summary=safeText('summary','Order edit history ('+o.edits.length+')',details);summary.style.color='var(--gold)';o.edits.forEach(edit=>safeText('p',localTime(edit.at)+' · Order updated',details,'muted'));card.appendChild(details);}
+  if(kitchen){
+    safeText('div',(o.paid?'Payment marked received':'Payment not marked received'),card,'muted');
+    const actions=safeText('div','',card,'order-actions');
+    const next={New:'Preparing','Preparing':'Ready','Ready':'Served'}[o.status];
+    if(next){const b=safeText('button','Mark '+next,actions,'primary');b.onclick=async()=>{b.disabled=true;try{await dbPatch('/orders/'+id,{status:next});await refreshKitchen();}catch(e){toast(e.message);}finally{b.disabled=false;}};}
+    if(!o.paid){const p=safeText('button','Mark payment received',actions,'secondary');p.onclick=async()=>{p.disabled=true;try{await dbPatch('/orders/'+id,{paid:true});await refreshKitchen();}catch(e){toast(e.message);}finally{p.disabled=false;}};}
+  }else{
+    const steps=safeText('div','',card,'steps');['New','Preparing','Ready','Served'].forEach((s,i)=>safeText('span',s,steps,['New','Preparing','Ready','Served'].indexOf(o.status)>=i?'done':''));
+    safeText('div',o.paid?'✓ Payment received':'Payment at counter',card,o.paid?'success':'muted');
+    const actions=safeText('div','',card,'order-actions');
+    const bill=safeText('button','Download bill',actions,'secondary');bill.onclick=()=>downloadBill(o);
+    if(o.status==='New'&&!o.paid&&Date.now()-o.at<EDIT_WINDOW){
+      const edit=safeText('button','Edit order',actions,'secondary');edit.onclick=()=>{editingOrder={id,at:o.at};cart={};(o.items||[]).forEach(x=>cart[x.i]=x.q);updateCartBar();showTab('menu');renderMenu();openCart();};
+      const timer=safeText('small','',actions,'muted');const update=()=>{const left=Math.max(0,Math.ceil((o.at+EDIT_WINDOW-Date.now())/1000));timer.textContent='Edit available '+left+'s';if(left===0){edit.disabled=true;timer.textContent='Edit time ended';}};update();
+    }
+  }
+}
+function downloadBill(o){
+  const lines=(o.items||[]).filter(x=>MENU[x.i]).map(x=>`${x.q} x ${MENU[x.i].name}   ${money(x.q*MENU[x.i].price)}`);
+  const text=[STORE.name,'Order #'+o.no,'Table '+o.table,new Date(o.at).toLocaleString('en-IN'),'------------------------------',...lines,'------------------------------','TOTAL: '+money(orderAmount(o)),o.paid?'Payment: received':'Payment: at counter'].join('\n');
+  const blob=new Blob([text],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bill-'+o.no+'.txt';a.click();URL.revokeObjectURL(a.href);
+}
+async function refreshOrders(){
+  const host=$('orders');host.replaceChildren();
+  if(!myOrderIds.length){safeText('p','You have not placed an order yet.',host,'muted');return;}
+  try{
+    const all=await dbGet('/orders')||{};
+    const found=myOrderIds.map(id=>[id,all[id]]).filter(([,o])=>o);
+    found.sort((a,b)=>b[1].at-a[1].at);
+    if(!found.length)safeText('p','No orders found on this account.',host,'muted');
+    found.forEach(([id,o])=>makeOrderCard(id,o,host,false));
+  }catch(e){safeText('p','Could not load orders. '+e.message,host,'muted');}
+}
+function enableSound(){
+  try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();toast('Kitchen sound enabled.');}catch{}
+}
+function beep(){
+  if(!audioContext)return;
+  const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.connect(gain);gain.connect(audioContext.destination);osc.frequency.value=880;gain.gain.value=.08;osc.start();osc.stop(audioContext.currentTime+.35);
+  if(navigator.vibrate)navigator.vibrate([180,80,180]);
+}
+async function refreshKitchen(){
+  try{
+    const all=await dbGet('/orders')||{},entries=Object.entries(all).filter(([,o])=>o&&o.at);
+    const today=localDate(Date.now());
+    const list=entries.filter(([,o])=>kitchenHistory?localDate(o.at)===$('historyDate').value:(o.status!=='Served'||!o.paid));
+    list.sort((a,b)=>kitchenHistory?b[1].at-a[1].at:a[1].at-b[1].at);
+    if(!kitchenHistory){
+      for(const [id,o] of list){const old=knownOrders.get(id);if(!old||old.edits!==(o.edits||[]).length||old.status!==o.status){if(knownOrders.size)beep();}knownOrders.set(id,{status:o.status,edits:(o.edits||[]).length});}
+    }
+    $('summary').textContent=kitchenHistory?`${list.length} orders on ${$('historyDate').value}`:`${list.length} active orders · Today ${today}`;
+    const host=$('kitchenOrders');host.replaceChildren();
+    if(!list.length)safeText('p','No orders in this view.',host,'muted');
+    list.forEach(([id,o])=>makeOrderCard(id,o,host,true));
+  }catch(e){$('summary').textContent='Database connection error: '+e.message;}
+}
+function initKitchen(){
+  $('menuView').classList.add('hidden');$('ordersView').classList.add('hidden');$('infoView').classList.add('hidden');$('nav').classList.add('hidden');$('cartBar').classList.add('hidden');
+  $('kitchenView').classList.remove('hidden');$('heroSub').textContent='Staff order management';
+  $('historyDate').value=localDate(Date.now());
+  $('liveBtn').onclick=()=>{kitchenHistory=false;$('historyDate').classList.add('hidden');refreshKitchen();};
+  $('historyBtn').onclick=()=>{kitchenHistory=true;$('historyDate').classList.remove('hidden');refreshKitchen();};
+  $('historyDate').onchange=refreshKitchen;$('soundBtn').onclick=enableSound;
+  refreshKitchen();setInterval(refreshKitchen,5000);
+}
+// Event handlers
+$('search').addEventListener('input',renderMenu);
+$('cartBar').onclick=openCart;
+$('continueShopping').onclick=()=>$('cartDialog').close();
+$('placeOrder').onclick=placeOrEditOrder;
+$('sendOtp').addEventListener('click',e=>{e.preventDefault();startPhoneLogin();});
+$('loginForm').addEventListener('submit',e=>e.preventDefault());
+$('verifyOtp').onclick=verifyPhoneOtp;
+$('changeNumber').onclick=resetOtpForm;
+$('closeOrderDialog').onclick=()=>$('orderDialog').close();
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+renderChips();renderMenu();updateCartBar();
+if(isKitchen){
+  try{firebaseReady();initKitchen();}catch(e){$('summary').textContent=e.message;}
+}else{
+  showTab('menu');
+  if(!currentUser?.verified)showLogin();
+  else{
+    try{firebaseReady();}catch(e){toast(e.message);}
+  }
+  // Firebase auth state is authoritative; if the browser session expired, ask the customer to sign in again.
+  if(window.firebase){try{firebaseReady();auth.onAuthStateChanged(user=>{if(!user){currentUser=null;localStorage.removeItem('rph-user');showLogin();}else if(currentUser?.verified){hideLogin();}});}catch(e){console.warn(e);}}
+}
 </script>
 </body>
 </html>
