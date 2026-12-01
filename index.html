@@ -24,6 +24,10 @@
 .food-img img{position:relative;z-index:2}
 .order-card.today-order{background:linear-gradient(145deg,#14447d,#0b2547)!important;border-color:#5aaaff!important}
 .order-card.older-order{background:#050505!important;border-color:#333!important}
+.accept-float{background:linear-gradient(135deg,#45e08a,#0ea55a)!important;color:#03200e!important;font-size:1.05rem;animation:acceptPulse 1.1s infinite,acceptFloat 1.6s ease-in-out infinite alternate}
+.new-alert{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;padding:15px;border-radius:18px;text-align:center;font-weight:900;color:#03200e;background:linear-gradient(135deg,#45e08a,#ffd875);box-shadow:0 14px 34px #0009;animation:acceptFloat 1.2s ease-in-out infinite alternate}
+@keyframes acceptPulse{0%{box-shadow:0 0 0 0 #45e08aaa}100%{box-shadow:0 0 0 18px #45e08a00}}
+@keyframes acceptFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 </style>
 </head>
 <body>
@@ -42,12 +46,13 @@
 <nav id="nav" class="bottom-nav"><button class="active" data-tab="menu">🍽️ Menu</button><button data-tab="orders">🧾 Orders</button><button data-tab="info">ℹ️ Info</button></nav>
 <button id="cartBar" class="cartbar hidden"><span id="cartLabel">0 items</span><span>View cart →</span></button>
 <div id="toast" class="toast hidden" role="status"></div>
-<div id="introScreen" class="login-screen"><div class="login-card intro-card"><div class="logo">R</div><div class="spark">✦ ✦ ✦</div><h2>Welcome to Rajuu Parata House</h2><p>Flavours that feel like home.</p><div class="ribbon">✦ Freshly made · Warmly served · Always delicious ✦</div><button id="introEnter" class="primary">Explore the menu&nbsp; →</button></div></div>
-<div id="loginScreen" class="login-screen">
+<div id="newAlert" class="new-alert hidden" role="alert"></div>
+<div id="introScreen" class="login-screen"><div class="login-card intro-card"><div class="logo">R</div><div class="spark">✦ ✦ ✦</div><h2>Welcome to Rajuu Parata House</h2><p>Flavours that feel like home.</p><div class="ribbon">✦ Freshly made · Warmly served · Always delicious ✦</div><button id="introEnter" class="primary">Get started&nbsp; →</button></div></div>
+<div id="loginScreen" class="login-screen hidden">
   <form id="loginForm" class="login-card">
     <div class="welcome-orb"><div class="logo">R</div><span class="orb-ring"></span><span class="orb-ring ring2"></span></div>
     <div class="eyebrow">✦ MADE FRESH • SERVED HOT ✦</div><h2>Welcome to Rajuu Parata House</h2><p>Craving something delicious? Let's get your table ready.</p>
-    <div id="phoneStep"><input id="customerName" class="field" maxlength="40" placeholder="Your name" autocomplete="name" required><input id="customerPhone" class="field" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="Mobile number (10 digits)" required><button id="sendOtp" class="primary" type="submit">Explore Menu <span>→</span></button></div>
+    <div id="phoneStep"><input id="customerName" class="field" maxlength="40" placeholder="Your name" autocomplete="name" required><input id="customerPhone" class="field" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="Mobile number (10 digits)" required><button id="sendOtp" class="primary" type="submit">Continue to Menu <span>→</span></button></div>
     <p id="loginError" class="err" role="alert"></p><small style="color:#e7cbd8">Your details are saved on this device for a smoother ordering experience.</small>
   </form>
 </div>
@@ -97,7 +102,7 @@ const MENU = [
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const isKitchen = params.get('view') === 'kitchen';
-const tableNo = Math.max(1, Number(params.get('table')) || 1);
+const tableNo = Math.min(4, Math.max(1, Math.floor(Number(params.get('table'))) || 1)); // dukan mein 4 table
 const EDIT_WINDOW = 60000;
 let cart = {}, category = 'All', currentTab = 'menu', currentUser = null;
 let auth = null, databaseEnabled = false;
@@ -217,9 +222,9 @@ async function continueGuest(){
  if(!name){$('loginError').textContent='Please enter your name.';return;}
  if(!/^[0-9]{10}$/.test(phone)){$('loginError').textContent='Enter a valid 10-digit mobile number.';return;}
  $('sendOtp').disabled=true;$('sendOtp').textContent='Opening menu...';$('loginError').textContent='';
- try{firebaseReady();if(!auth.currentUser){const result=await auth.signInAnonymously();}const profile={name,phone,uid:auth.currentUser.uid,guest:true};localStorage.setItem('rph-user',JSON.stringify(profile));currentUser=profile;hideLogin();toast('Welcome, '+name+'!');updateCartBar();}
+ try{firebaseReady();if(!auth.currentUser){const result=await auth.signInAnonymously();}const profile={name,phone,uid:auth.currentUser.uid,guest:true};localStorage.setItem('rph-user',JSON.stringify(profile));currentUser=profile;hideLogin();$('introScreen').classList.add('hidden');toast('Welcome, '+name+'!');updateCartBar();}
  catch(e){$('loginError').textContent='Could not start guest session. Enable Anonymous sign-in in Firebase or check connection.';console.error(e);}
- finally{$('sendOtp').disabled=false;$('sendOtp').textContent='Explore Menu →';}
+ finally{$('sendOtp').disabled=false;$('sendOtp').textContent='Continue to Menu →';}
 }
 async function dbGet(path){
   const url=await authUrl(path+'.json');
@@ -246,7 +251,6 @@ async function nextOrderNumber(){
   throw new Error('Please try placing the order again.');
 }
 async function placeOrEditOrder(){
-  try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();}catch{}
   const items=selectedItems();
   if(!currentUser){$('cartDialog').close();showLogin();return;}
   if(!items.length){$('cartError').textContent='Your cart is empty.';return;}
@@ -257,17 +261,23 @@ async function placeOrEditOrder(){
       if(!old||old.status!=='New'||old.paid||Date.now()-old.at>EDIT_WINDOW)throw new Error('This order can no longer be edited.');
       const edits=[...(old.edits||[]),{at:Date.now(),before:old.items||[],after:items,beforeTotal:orderAmount(old),afterTotal:cartTotal(),by:currentUser.uid}];
       await dbPatch(userOrdersPath()+'/'+editingOrder.id,{items,edits,total:cartTotal()});
-      editingOrder=null;cart={};$('cartDialog').close();toast('Order updated successfully.');showTab('orders');
+      editingOrder=null;cart={};$('cartDialog').close();toast('Order updated successfully.');updateCartBar();showTab('orders');
     }else{
       const no=await nextOrderNumber();
       const id=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
-      const order={id,no,table:tableNo,items,total:cartTotal(),name:currentUser.name,phone:currentUser.phone,uid:auth.currentUser.uid,status:'New',paid:false,at:Date.now(),date:localDate(Date.now()),edits:[]};
+      const order={id,no,table:tableNo,items,total:cartTotal(),name:currentUser.name,phone:currentUser.phone,uid:auth.currentUser.uid,status:'New',paid:false,at:Date.now(),date:localDate(Date.now()),day:localDate(Date.now()),orderKey:localDate(Date.now())+'-'+no,edits:[]};
       await writeOrder(id,order);
       myOrderIds.push(id);localStorage.setItem('rph-orders',JSON.stringify([...new Set(myOrderIds)]));
       cart={};$('cartDialog').close();toast('Order #'+no+' sent to kitchen!');updateCartBar();showTab('orders');
     }
   }catch(error){$('cartError').textContent=error.message||'Order could not be sent. Check your internet and try again.';}
   finally{$('placeOrder').disabled=false;}
+}
+function expireEdit(){
+  if(editingOrder&&Date.now()-editingOrder.at>=EDIT_WINDOW){
+    editingOrder=null;cart={};if($('cartDialog').open)$('cartDialog').close();updateCartBar();renderMenu();
+    toast('Edit ka time khatam. Order ab badal nahi sakta.');
+  }
 }
 function orderAmount(o){return (o.items||[]).reduce((sum,x)=>sum+(MENU[x.i]?MENU[x.i].price*x.q:0),0);}
 function makeOrderCard(id,o,host,kitchen=false,ownerUid=''){
@@ -286,7 +296,7 @@ function makeOrderCard(id,o,host,kitchen=false,ownerUid=''){
     const actions=safeText('div','',card,'order-actions');
     billButtons(actions,o);
     const next={New:'Preparing','Preparing':'Ready','Ready':'Served'}[o.status];
-    if(next){const b=safeText('button','Mark '+next,actions,'primary');b.onclick=async()=>{b.disabled=true;try{await dbPatch(orderPath,{status:next,statusAt:Date.now()});await refreshKitchen();}catch(e){toast(e.message);}finally{b.disabled=false;}};}
+    if(next){const isNew=o.status==='New';const b=safeText('button',isNew?'✅ Accept order':'Mark '+next,actions,isNew?'primary accept-float':'primary');b.onclick=async()=>{b.disabled=true;try{await dbPatch(orderPath,isNew?{status:next,statusAt:Date.now(),acceptedAt:Date.now()}:{status:next,statusAt:Date.now()});await refreshKitchen();}catch(e){toast(e.message);}finally{b.disabled=false;}};}
     if(!o.paid){const p=safeText('button','Mark payment received',actions,'secondary');p.onclick=async()=>{p.disabled=true;try{await dbPatch(orderPath,{paid:true,paidAt:Date.now()});await refreshKitchen();}catch(e){toast(e.message);}finally{p.disabled=false;}};}
   }else{
     const steps=safeText('div','',card,'steps');['New','Preparing','Ready','Served'].forEach((s,i)=>safeText('span',s,steps,['New','Preparing','Ready','Served'].indexOf(o.status)>=i?'done':''));
@@ -331,7 +341,7 @@ function makeOrderCard(id,o,host,kitchen=false,ownerUid=''){
     billButtons(actions,o);
     if(o.status==='New'&&!o.paid&&Date.now()-o.at<EDIT_WINDOW){
       const edit=safeText('button','Edit order',actions,'secondary');edit.onclick=()=>{editingOrder={id,at:o.at};cart={};(o.items||[]).forEach(x=>cart[x.i]=x.q);updateCartBar();showTab('menu');renderMenu();openCart();};
-      const timer=safeText('small','',actions,'muted');const update=()=>{const left=Math.max(0,Math.ceil((o.at+EDIT_WINDOW-Date.now())/1000));timer.textContent='Edit available '+left+'s';if(left===0){edit.disabled=true;timer.textContent='Edit time ended';}};update();const tick=setInterval(()=>{if(!edit.isConnected){clearInterval(tick);return;}update();},1000);
+      const timer=safeText('small','',actions,'muted');const update=()=>{const left=Math.max(0,Math.ceil((o.at+EDIT_WINDOW-Date.now())/1000));timer.textContent='Edit available '+left+'s';if(left===0){edit.remove();timer.remove();}};update();const tick=setInterval(()=>{if(!edit.isConnected){clearInterval(tick);return;}update();},1000);
     }
   }
 }
@@ -408,11 +418,20 @@ async function refreshOrders(){
 }
 function enableSound(){
   try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();toast('Kitchen sound enabled.');}catch{}
+  try{navigator.wakeLock?.request('screen').catch(()=>{});}catch{}
 }
 function beep(){
-  if(!audioContext)return;
-  const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.connect(gain);gain.connect(audioContext.destination);osc.frequency.value=880;gain.gain.value=.08;osc.start();osc.stop(audioContext.currentTime+.35);
+  if(!audioContext||!isKitchen)return;
+  const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.connect(gain);gain.connect(audioContext.destination);osc.frequency.value=880;gain.gain.value=.22;osc.start();osc.stop(audioContext.currentTime+.35);
   if(navigator.vibrate)navigator.vibrate([180,80,180]);
+}
+let ringTimer=null;
+function syncRing(entries){
+  const waiting=entries.filter(([,o])=>o.status==='New'&&Date.now()-o.at<12*3600000).length,bar=$('newAlert');
+  bar.textContent=waiting?'🔔 '+waiting+' naya order. Accept karein'+(audioContext?'':' · 🔕 Enable sound dabayein'):'';
+  bar.classList.toggle('hidden',!waiting);
+  if(waiting&&audioContext&&!ringTimer){beep();ringTimer=setInterval(beep,2500);}
+  if(!waiting&&ringTimer){clearInterval(ringTimer);ringTimer=null;}
 }
 const openedEdits=new Set(),customerSeen=new Map(),KEEP_MS=60*86400000;
 let primed=false;
@@ -431,7 +450,7 @@ async function refreshKitchen(){
       else if(primed&&count>old){toast('✏️ Order #'+o.no+' edit hua');beep();}
       knownOrders.set(key,count);
     });
-    primed=true;
+    primed=true;syncRing(entries);
     removeOld(entries).catch(()=>{});
     const day=$('historyDate').value;
     const list=entries.filter(([,o])=>Date.now()-o.at<=KEEP_MS&&(kitchenHistory?(!day||localDate(o.at)===day):(o.status!=='Served'||!o.paid)));
@@ -449,7 +468,7 @@ async function watchMyOrders(){
     const mine=await dbGet(userOrdersPath())||{};let changed=false;
     Object.entries(mine).forEach(([id,o])=>{
       const now=o.status+(o.paid?' · Payment received':''),old=customerSeen.get(id);
-      if(old&&old!==now){changed=true;toast('🔔 Order #'+o.no+': '+now);beep();}
+      if(old&&old!==now){changed=true;toast('Order #'+o.no+': '+now);}
       customerSeen.set(id,now);
     });
     if(changed&&currentTab==='orders')refreshOrders();
@@ -495,9 +514,9 @@ if(isKitchen){
   }catch(e){$('staffScreen').classList.remove('hidden');$('staffError').textContent=e.message;}
 }else{
   showTab('menu');
-  if(currentUser){hideLogin();$('introScreen').classList.add('hidden');}else{$('introScreen').classList.remove('hidden');showLogin();}
+  if(currentUser){hideLogin();$('introScreen').classList.add('hidden');}else{$('introScreen').classList.remove('hidden');hideLogin();}
   firebaseReady();auth.onAuthStateChanged(user=>{if(user&&currentUser&&currentUser.uid!==user.uid){currentUser=null;localStorage.removeItem('rph-user');showLogin();}});
-  setInterval(watchMyOrders,5000);
+  setInterval(watchMyOrders,5000);setInterval(expireEdit,1000);
 }
 </script>
 </body>
